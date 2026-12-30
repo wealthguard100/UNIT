@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIT — Ohereza Ubutumwa</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0b0507;color:#fff;min-height:100vh}
+a{text-decoration:none;color:inherit}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 5vw;background:rgba(10,5,8,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800}
+.logoIcon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#7f1d1d,#e11d48);border:1px solid #fbbf24;font-size:24px}
+.logo span{color:#fbbf24}
+.links{display:flex;gap:34px;font-weight:600}
+.links a:hover,.links a.active{color:#fbbf24}
+.write{padding:12px 34px;border:2px solid #fbbf24;border-radius:999px;color:#fbbf24;font-weight:700}
+.profile{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border:2px solid #fbbf24;border-radius:999px;font-weight:700}
+.profile i{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#7f1d1d,#e11d48);font-style:normal}
+.actions{display:flex;align-items:center;gap:18px}
+.hero{text-align:center;padding:85px 20px 55px;background:radial-gradient(circle at center,rgba(225,29,72,.38),transparent 42%),radial-gradient(circle at 80% 20%,rgba(251,191,36,.22),transparent 35%),linear-gradient(180deg,#16060b,#0b0507)}
+.badge{display:inline-block;padding:8px 18px;border:1px solid rgba(251,191,36,.6);border-radius:999px;color:#fbbf24;letter-spacing:3px;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,7vw,72px);font-weight:800;margin:22px 0 14px}
+.hero h1 span{color:#fbbf24}
+.hero p{max-width:700px;margin:auto;color:#e7e5e4;font-weight:300;line-height:1.8;font-size:18px}
+.section{max-width:900px;margin:auto;padding:20px 22px 85px}
+.panel{padding:38px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.13);box-shadow:0 28px 70px rgba(0,0,0,.45)}
+.label{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#fbbf24;margin-bottom:14px;font-weight:700}
+.reactions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
+.reaction{padding:18px 0;font-size:34px;border-radius:20px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);cursor:pointer;transition:.25s}
+.reaction:hover{transform:translateY(-3px);border-color:#fbbf24}
+.reaction.active{background:#fbbf24;border-color:#fbbf24;transform:scale(1.05)}
+textarea{width:100%;min-height:180px;resize:vertical;padding:20px;border-radius:20px;background:#171114;border:1px solid rgba(255,255,255,.16);color:#fff;font-size:17px;line-height:1.7;outline:none}
+textarea:focus{border-color:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.15)}
+textarea::placeholder{color:#78716c}
+#sendBtn{width:100%;margin-top:22px;padding:18px;border:0;border-radius:999px;background:#fff;color:#be123c;font-size:18px;font-weight:800;cursor:pointer;position:relative;z-index:10;transition:.25s}
+#sendBtn:hover{background:#fbbf24;color:#111;transform:translateY(-2px)}
+#sendBtn:active{transform:scale(.98)}
+#sendBtn:disabled{opacity:.65;cursor:wait;transform:none}
+#status{min-height:28px;margin-top:18px;text-align:center;font-weight:600}
+footer{text-align:center;padding:32px;color:#78716c;border-top:1px solid rgba(255,255,255,.08);letter-spacing:2px;font-size:12px}
+@media(max-width:900px){.links,.profile{display:none}}
+@media(max-width:560px){.panel{padding:26px 20px}.write{padding:10px 20px}.logo{font-size:24px}.reactions{gap:9px}.reaction{font-size:27px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><span class="logoIcon">❤️</span>U<span>NIT</span></a>
+  <div class="links">
+    <a href="christmas.html">Christmas</a>
+    <a href="new-year.html">New Year</a>
+    <a class="active" href="message.html">Message</a>
+  </div>
+  <div class="actions">
+    <a class="write" href="message.html">✍️ Ohereza</a>
+    <a class="profile" href="#"><i>❤️</i> MAMY ▾</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">Private • Only For You</div>
+  <h1>Andika, <span>Mamy.</span></h1>
+  <p>Ubu ni ahantu hawe bwite. Hitamo uko wiyumva, andika icyo umutima wawe ushaka, hanyuma Ohereza. Nzagisoma njyenyine.</p>
+</header>
+
+<main class="section">
+  <div class="panel">
+    <div class="label">Hitamo uko wiyumva</div>
+    <div class="reactions">
+      <button type="button" class="reaction active" data-reaction="❤️">❤️</button>
+      <button type="button" class="reaction" data-reaction="🥰">🥰</button>
+      <button type="button" class="reaction" data-reaction="😍">😍</button>
+      <button type="button" class="reaction" data-reaction="💋">💋</button>
+    </div>
+
+    <div class="label">Ubutumwa bwawe</div>
+    <textarea id="nyMsg" placeholder="Andika hano, Mamy..."></textarea>
+
+    <button type="button" id="sendBtn">Ohereza Ubutumwa ❤️</button>
+    <div id="status"></div>
+  </div>
+</main>
+
+<footer>UNIT • FOR MAMY ONLY • MADE WITH LOVE</footer>
+
+<script>
+const supabaseClient = window.supabase.createClient(
+  "https://elchzstxvcpzxitdsvxe.supabase.co",
+  "sb_publishable__XJsmlb3wR5LrH4BdC5WQw_ByW8ZABv"
+);
+
+let nyReaction = "❤️";
+const btn = document.getElementById("sendBtn");
+const statusBox = document.getElementById("status");
+
+document.querySelectorAll(".reaction").forEach(el => {
+  el.addEventListener("click", () => {
+    document.querySelectorAll(".reaction").forEach(x => x.classList.remove("active"));
+    el.classList.add("active");
+    nyReaction = el.dataset.reaction;
+  });
+});
+
+btn.addEventListener("click", async () => {
+  const input = document.getElementById("nyMsg");
+  const text = input.value.trim();
+
+  if (!text) {
+    statusBox.style.color = "#fda4af";
+    statusBox.textContent = "Andika ubutumwa mbere ❤️";
+    input.focus();
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Birimo koherezwa...";
+  statusBox.textContent = "";
+
+  const { error } = await supabaseClient
+    .from("messages")
+    .insert([{ sender: "Mamy", message: text, reaction: nyReaction }]);
+
+  if (error) {
+    statusBox.style.color = "#fda4af";
+    statusBox.textContent = "Ntibyoherejwe: " + error.message;
+  } else {
+    statusBox.style.color = "#86efac";
+    statusBox.textContent = "Byoherejwe neza ❤️ Murakoze Mamy";
+    input.value = "";
+  }
+
+  btn.disabled = false;
+  btn.textContent = "Ohereza Ubutumwa ❤️";
+});
+</script>
+</body>
+</html>
