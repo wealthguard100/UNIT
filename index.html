@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIT — For Mamy Only</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{min-height:100vh;color:#fff;background:radial-gradient(circle at top left,#7f1d1d,transparent 42%),radial-gradient(circle at bottom right,#92400e,transparent 40%),linear-gradient(135deg,#12040a,#200204,#090909);overflow-x:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 6vw}
+.logo{font-family:'Playfair Display',serif;font-size:34px;letter-spacing:6px;color:#ffe27a}
+.logo span{color:#fb7185}
+.navlinks{display:flex;gap:26px;font-size:14px}
+.navlinks a{color:#fff;text-decoration:none;opacity:.85}
+.navlinks a:hover{opacity:1;color:#ffe27a}
+.hero{text-align:center;padding:70px 20px 45px;animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;padding:8px 18px;border:1px solid rgba(255,226,122,.55);border-radius:999px;color:#ffe27a;letter-spacing:3px;font-size:12px;text-transform:uppercase;background:rgba(255,255,255,.06)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(48px,9vw,92px);line-height:1.05;margin:24px 0 16px}
+h1 span{color:#fb7185}
+.hero p{max-width:680px;margin:auto;color:#fecdd3;font-weight:300;line-height:1.8;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:1150px;margin:35px auto 70px;padding:0 22px}
+.card{position:relative;padding:32px 26px;border-radius:26px;text-decoration:none;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);transition:.3s;overflow:hidden}
+.card:hover{transform:translateY(-8px);border-color:rgba(255,226,122,.7);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.icon{font-size:52px;display:block;margin-bottom:18px}
+.card h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:10px;color:#ffe27a}
+.card p{color:#e7e5e4;font-weight:300;line-height:1.7;font-size:15px}
+.open{display:inline-block;margin-top:22px;padding:11px 20px;border-radius:999px;background:linear-gradient(135deg,#be123c,#e11d48);font-weight:600;font-size:14px}
+.soon{opacity:.72}
+.soon .open{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+footer{text-align:center;padding:28px;color:rgba(255,255,255,.5);letter-spacing:2px;font-size:12px}
+@media(max-width:650px){.navlinks{display:none}nav{justify-content:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">UN<span>I</span>T</div>
+  <div class="navlinks">
+    <a href="index.html">Home</a>
+    <a href="christmas.html">Christmas</a>
+    <a href="new-year.html">New Year</a>
+    <a href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge">Private Experience • For Mamy Only</div>
+  <h1>Welcome to <span>UNIT</span></h1>
+  <p>One place, many moments. Christmas, New Year, love letters, surprises, and every special day we will create together.</p>
+</section>
+
+<section class="cards">
+  <a class="card" href="christmas.html">
+    <span class="icon">🎄</span>
+    <h2>Merry Christmas</h2>
+    <p>A Christmas journey made only for Mamy, with apology, games, memories and love.</p>
+    <span class="open">Open Christmas →</span>
+  </a>
+
+  <a class="card" href="new-year.html">
+    <span class="icon">🎆</span>
+    <h2>Happy New Year</h2>
+    <p>Countdown, fireworks, a New Year movie, reactions and your first message of 2027.</p>
+    <span class="open">Open New Year →</span>
+  </a>
+
+  <a class="card" href="christmas.html">
+    <span class="icon">❤️</span>
+    <h2>Love Letter</h2>
+    <p>Poems and questions from my heart, and a place for your heart to answer.</p>
+    <span class="open">Read Letter →</span>
+  </a>
+
+  <div class="card soon">
+    <span class="icon">✨</span>
+    <h2>Coming Soon</h2>
+    <p>Birthday, Valentine, Anniversary and more surprises will live here as we develop Unit.</p>
+    <span class="open">In Development</span>
+  </div>
+</section>
+
+<footer>UNIT • MADE WITH LOVE • FOR MAMY</footer>
+
+</body>
+</html>
