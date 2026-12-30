@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIT — Merry Christmas Mamy</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0b0507;color:#fff;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(10,5,8,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-size:26px;font-weight:800}.logo span{color:#fbbf24}
+.links{display:flex;gap:28px;font-weight:600}.links a:hover,.links .active{color:#fbbf24}
+.write{padding:10px 28px;border:2px solid #fbbf24;border-radius:999px;color:#fbbf24;font-weight:700}
+.slide{display:none;min-height:100vh;padding:115px 20px 60px;place-items:center;text-align:center;background:radial-gradient(circle at center,rgba(225,29,72,.35),transparent 45%),linear-gradient(180deg,#16060b,#0b0507)}
+.slide.active{display:grid;animation:up .7s ease both}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.box{max-width:760px;width:100%}
+.badge{display:inline-block;padding:8px 18px;border:1px solid rgba(251,191,36,.6);border-radius:999px;color:#fbbf24;letter-spacing:3px;font-size:12px;text-transform:uppercase}
+h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,72px);line-height:1.1;margin:22px 0 16px}
+h1 span{color:#fbbf24}
+p{color:#e7e5e4;font-weight:300;line-height:1.85;font-size:18px}
+.photo{width:min(420px,90vw);height:300px;object-fit:cover;border-radius:26px;border:2px solid rgba(251,191,36,.65);box-shadow:0 28px 70px rgba(0,0,0,.5);margin:10px auto 24px;display:block}
+.logoImg{width:150px;height:150px;object-fit:contain;margin:auto;display:block}
+.btn{display:inline-block;margin-top:30px;padding:16px 38px;border:0;border-radius:999px;background:#fbbf24;color:#111;font-size:17px;font-weight:800;cursor:pointer}
+.btn.outline{background:transparent;color:#fbbf24;border:2px solid #fbbf24}
+.btn:hover{transform:translateY(-2px)}
+input{width:100%;max-width:460px;padding:17px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:#171114;color:#fff;font-size:17px;text-align:center;outline:none;margin-top:24px}
+input:focus{border-color:#fbbf24}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:30px}
+.choice{padding:24px 14px;border-radius:22px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.13);font-size:34px;cursor:pointer;color:#fff}
+.choice small{display:block;font-size:15px;margin-top:9px;font-weight:600}
+.choice:hover{border-color:#fbbf24;transform:translateY(-3px)}
+.choice.selected{background:#fbbf24;color:#111;border-color:#fbbf24}
+#status{margin-top:20px;min-height:28px;font-weight:600;color:#86efac}
+.poem{text-align:left;padding:30px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);line-height:2;font-weight:300;font-size:17px;margin-top:24px}
+@media(max-width:850px){.links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">U<span>NIT</span></a>
+  <div class="links">
+    <a class="active" href="christmas.html">Christmas</a>
+    <a href="new-year.html">New Year</a>
+    <a href="message.html">Message</a>
+  </div>
+  <a class="write" href="message.html">✍️ Ohereza</a>
+</nav>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<section class="slide active">
+  <div class="box">
+    <img class="logoImg" src="logo.png">
+    <div class="badge">For Mamy Only</div>
+    <h1>Merry <span>Christmas</span> 🎄</h1>
+    <p>Mamy, uyu munsi ni uwawe. Hari urugendo ruto naguteguriye, rwuzuye urukundo, kwicuza, n'ibyishimo.</p>
+    <button class="btn" onclick="start()">Tangira Urugendo ❤️</button>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <img class="photo" src="01.jpg">
+    <h1>Mbabarira, <span>Mamy</span></h1>
+    <p>Niba hari aho nakubabaje, niba hari amagambo yagukoze ku mutima, mbabarira by'ukuri. Christmas nziza igomba gutangirana n'umutima usukuye.</p>
+    <button class="btn" onclick="next()">Ndabyumvise ❤️</button>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <img class="photo" src="02.jpg">
+    <h1>Izina ryawe ni <span>iry'agaciro</span></h1>
+    <p>Andika izina ryawe hano, kugira ngo uru rugendo rube urwawe by'ukuri.</p>
+    <input id="nameInput" placeholder="Andika izina ryawe...">
+    <br><button class="btn" onclick="saveName()">Komeza →</button>
+    <div id="status"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <h1 id="helloName">Muraho, <span>Mamy</span> ✨</h1>
+    <p>Hitamo ikimenyetso kimwe gikwegereye umutima wawe uyu munsi.</p>
+    <div class="grid">
+      <button class="choice" onclick="pick(this,'symbol','❤️')">❤️<small>Urukundo</small></button>
+      <button class="choice" onclick="pick(this,'symbol','⭐')">⭐<small>Icyizere</small></button>
+      <button class="choice" onclick="pick(this,'symbol','🎄')">🎄<small>Christmas</small></button>
+      <button class="choice" onclick="pick(this,'symbol','🕊️')">🕊️<small>Amahoro</small></button>
+    </div>
+    <button class="btn" onclick="next()">Komeza →</button>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <img class="photo" src="03.jpg">
+    <h1>Ibyo ukunda <span>kurya</span> 🍽️</h1>
+    <p>Hitamo ibyo wifuza kuri Christmas yawe.</p>
+    <div class="grid">
+      <button class="choice" onclick="pick(this,'food','🍗 Inkoko')">🍗<small>Inkoko</small></button>
+      <button class="choice" onclick="pick(this,'food','🍰 Cake')">🍰<small>Cake</small></button>
+      <button class="choice" onclick="pick(this,'food','🍕 Pizza')">🍕<small>Pizza</small></button>
+      <button class="choice" onclick="pick(this,'food','🍓 Imbuto')">🍓<small>Imbuto</small></button>
+    </div>
+    <button class="btn" onclick="next()">Komeza →</button>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <img class="photo" src="04.jpg">
+    <h1>Ibaruwa y'<span>urukundo</span> 💌</h1>
+    <div class="poem">
+      Mamy, muri Noheli nziza,<br>
+      umutima wanjye urakwibuka.<br>
+      Uri urumuri mu mwijima,<br>
+      uri impamvu y'ibyishimo byanjye.<br><br>
+      Niba ubuzima bwaba igitabo,<br>
+      izina ryawe ryaba umutwe wacyo.<br>
+      Ndakunda, uyu munsi n'iteka. ❤️
+    </div>
+    <button class="btn" onclick="next()">Komeza →</button>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <img class="photo" src="06.jpg">
+    <h1>Ikibazo cy'<span>umutima</span></h1>
+    <p>Mamy, wemera ko dukomeza uru rugendo rw'urukundo hamwe, mu mahoro n'ibyishimo?</p>
+    <div class="grid">
+      <button class="choice" onclick="pick(this,'answer','Yego ❤️')">❤️<small>Yego</small></button>
+      <button class="choice" onclick="pick(this,'answer','Yego cyane 🥰')">🥰<small>Yego cyane</small></button>
+    </div>
+    <button class="btn" onclick="finish()">Ohereza Igisubizo ❤️</button>
+    <div id="finalStatus"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <img class="photo" src="07.jpg">
+    <h1>Murakoze, <span>Mamy</span> 🎄</h1>
+    <p>Igisubizo cyawe cyageze ku mutima wanjye. Christmas yawe ibe nziza nk'uko uri mwiza.</p>
+    <a class="btn" href="new-year.html">🎆 Komeza kuri New Year</a><br>
+    <a class="btn outline" href="message.html">💌 Ohereza Ubutumwa</a>
+  </div>
+</section>
+
+<script>
+const supabaseClient = window.supabase.createClient(
+  "https://elchzstxvcpzxitdsvxe.supabase.co",
+  "sb_publishable__XJsmlb3wR5LrH4BdC5WQw_ByW8ZABv"
+);
+
+let current = 0;
+let data = { name:"Mamy", symbol:"❤️", food:"", answer:"Yego ❤️" };
+const slides = document.querySelectorAll(".slide");
+
+function show(i){
+  slides[current].classList.remove("active");
+  current = i;
+  slides[current].classList.add("active");
+  window.scrollTo(0,0);
+}
+function next(){ show(current + 1); }
+
+function start(){
+  document.getElementById("music").play().catch(()=>{});
+  next();
+}
+
+function saveName(){
+  const name = document.getElementById("nameInput").value.trim();
+  if(!name){
+    document.getElementById("status").style.color = "#fda4af";
+    document.getElementById("status").textContent = "Andika izina ryawe mbere ❤️";
+    return;
+  }
+  data.name = name;
+  document.getElementById("helloName").innerHTML = "Muraho, <span>" + name + "</span> ✨";
+  next();
+}
+
+function pick(el, key, value){
+  el.parentElement.querySelectorAll(".choice").forEach(x => x.classList.remove("selected"));
+  el.classList.add("selected");
+  data[key] = value;
+}
+
+async function finish(){
+  const box = document.getElementById("finalStatus");
+  box.style.color = "#fbbf24";
+  box.textContent = "Birimo koherezwa...";
+
+  const text = "🎄 CHRISTMAS | Izina: " + data.name +
+               " | Ikimenyetso: " + data.symbol +
+               " | Ibyo akunda: " + (data.food || "Ntabyo yahisemo") +
+               " | Igisubizo: " + data.answer;
+
+  const { error } = await supabaseClient
+    .from("messages")
+    .insert([{ sender: data.name, message: text, reaction: data.symbol }]);
+
+  if(error){
+    box.style.color = "#fda4af";
+    box.textContent = "Ntibyoherejwe: " + error.message;
+    return;
+  }
+  next();
+}
+</script>
+</body>
+</html>
