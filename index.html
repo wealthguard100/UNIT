@@ -3,181 +3,685 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNIT — For My Love Only</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<title>W.Guard Books | Read. Write. Win.</title>
+<link rel="icon" href="logo.jpg">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
-body{background:#0b0507;color:#fff;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-
-/* ===== CREATIVE OPENING ===== */
-#splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(circle at center,#3b0a1e,#0b0507 70%);color:#fff;overflow:hidden;transition:opacity .9s ease,transform .9s ease;text-align:center;padding:20px}
-#stars{position:absolute;inset:0;width:100%;height:100%}
-.ring{position:relative;width:min(58vmin,270px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;animation:float 3s ease-in-out infinite}
-.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px dashed #fbbf24;animation:spin 9s linear infinite}
-.ring::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(251,191,36,.35);animation:pulse 2s ease-in-out infinite}
-.ring img{width:88%;height:88%;object-fit:cover;border-radius:50%;box-shadow:0 0 60px rgba(251,191,36,.55),0 25px 60px rgba(0,0,0,.6);animation:logoIn 1.6s ease both}
-#splash h2{margin:0;font-size:clamp(48px,10vw,76px);letter-spacing:16px;font-weight:800;position:relative}
-#splash h2 span{display:inline-block;opacity:0;transform:translateY(35px);animation:letter .7s ease forwards}
-#splash h2 span:nth-child(2){animation-delay:.25s;color:#fbbf24}
-#splash h2 span:nth-child(3){animation-delay:.5s}
-#splash h2 span:nth-child(4){animation-delay:.75s;color:#fbbf24}
-#splash p{margin:0;color:#e7e5e4;font-size:18px;letter-spacing:3px;opacity:0;animation:fade 1s ease 1.1s forwards;position:relative}
-#enterBtn{position:relative;margin-top:8px;padding:16px 42px;border:0;border-radius:999px;background:#fbbf24;color:#111;font-size:17px;font-weight:800;cursor:pointer;opacity:0;transform:translateY(20px);animation:fade .8s ease 1.6s forwards;box-shadow:0 15px 40px rgba(251,191,36,.35)}
-#enterBtn:hover{transform:scale(1.05)}
-#splash.hide{opacity:0;transform:scale(1.08);pointer-events:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:.25}}
-@keyframes logoIn{from{transform:rotate(-180deg) scale(.6);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
-@keyframes letter{to{opacity:1;transform:none}}
-@keyframes fade{to{opacity:1;transform:none}}
-
-/* ===== UNIT HOME ===== */
-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 5vw;background:rgba(10,5,8,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
-.logo{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800}
-.logoIcon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#7f1d1d,#e11d48);border:1px solid #fbbf24;font-size:24px}
-.logo span{color:#fbbf24}
-.links{display:flex;gap:34px;font-weight:600}
-.links a{opacity:.92}.links a:hover{color:#fbbf24}
-.actions{display:flex;align-items:center;gap:18px}
-.write{padding:12px 34px;border:2px solid #fbbf24;border-radius:999px;color:#fbbf24;font-weight:700}
-.write:hover{background:#fbbf24;color:#111}
-.bell{position:relative;width:48px;height:48px;display:grid;place-items:center;border:2px solid #fbbf24;border-radius:50%;font-size:20px}
-.bell b{position:absolute;top:-7px;right:-5px;background:#e11d48;color:#fff;width:22px;height:22px;border-radius:50%;font-size:12px;display:grid;place-items:center}
-.profile{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border:2px solid #fbbf24;border-radius:999px;font-weight:700}
-.profile i{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#7f1d1d,#e11d48);font-style:normal}
-.hero{text-align:center;padding:105px 20px 90px;background:radial-gradient(circle at center,rgba(225,29,72,.38),transparent 42%),radial-gradient(circle at 80% 20%,rgba(251,191,36,.22),transparent 35%),linear-gradient(180deg,#16060b,#0b0507)}
-.hero h1{font-size:clamp(44px,7vw,76px);font-weight:800;letter-spacing:-1px}
-.hero h1 span{color:#fbbf24}
-.hero p{max-width:760px;margin:22px auto 0;color:#e7e5e4;font-size:19px;line-height:1.7;font-weight:300}
-.cta{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:38px}
-.btn{padding:16px 38px;border-radius:999px;font-weight:700;border:2px solid #fbbf24}
-.btn.gold{background:#fbbf24;color:#111}
-.btn.outline{color:#fbbf24}
-.btn:hover{transform:translateY(-2px)}
-.section{max-width:1280px;margin:auto;padding:55px 5vw 80px}
-.section h2{font-size:38px}
-.section .sub{color:#a8a29e;margin:8px 0 28px}
-.tabs{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px}
-.tab{padding:13px 30px;border-radius:999px;border:2px solid #fbbf24;color:#fbbf24;font-weight:700;background:transparent;cursor:pointer}
-.tab.active{background:#fbbf24;color:#111}
-.search{width:100%;max-width:620px;padding:17px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:#171114;color:#fff;outline:none;font-size:16px;margin-bottom:34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-.card{padding:30px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);transition:.3s}
-.card:hover{transform:translateY(-7px);border-color:#fbbf24;box-shadow:0 24px 55px rgba(0,0,0,.45)}
-.icon{font-size:54px;display:block;margin-bottom:18px}
-.card h3{font-size:26px;margin-bottom:10px}
-.card p{color:#d6d3d1;line-height:1.7;font-weight:300}
-.card .open{display:inline-block;margin-top:24px;padding:11px 22px;border-radius:999px;background:#fbbf24;color:#111;font-weight:700}
-.card.soon{opacity:.75}.card.soon .open{background:transparent;color:#fbbf24;border:2px solid #fbbf24}
-footer{text-align:center;padding:34px;color:#78716c;border-top:1px solid rgba(255,255,255,.08);letter-spacing:2px;font-size:12px}
-@media(max-width:980px){.links,.profile{display:none}}
-@media(max-width:560px){.write{padding:10px 20px}.logo{font-size:24px}.hero{padding-top:75px}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0b0f;color:#fff}
+header{position:sticky;top:0;background:#111118;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid #222;gap:10px}
+.logo{font-size:28px;font-weight:900;display:flex;align-items:center;gap:12px}
+.logo span{color:#f5c542}.logo img{height:48px;width:48px;object-fit:contain;border-radius:12px}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-weight:bold}
+.hero{padding:70px 5%;text-align:center;background:radial-gradient(circle at top,#3a2d05,#0b0b0f 65%)}
+.hero h1{font-size:52px;line-height:1.1}.hero h1 span{color:#f5c542}
+.hero p{color:#ccc;margin:18px auto;max-width:650px;font-size:18px}
+.btn{background:#f5c542;color:#111;border:0;padding:14px 26px;border-radius:30px;font-weight:900;cursor:pointer}
+.btn2{background:transparent;color:#f5c542;border:2px solid #f5c542;padding:12px 24px;border-radius:30px;font-weight:900;cursor:pointer}
+.btn2.active{background:#f5c542;color:#111}.btn:disabled,.btn2:disabled{opacity:.35;cursor:not-allowed}
+section{padding:45px 5%}h2{font-size:32px;margin-bottom:8px}.sub{color:#aaa;margin-bottom:24px}
+.search{width:100%;max-width:600px;padding:15px 20px;border-radius:30px;border:1px solid #333;background:#17171f;color:#fff;font-size:16px;margin-bottom:25px}
+.tabs{display:flex;gap:12px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
+.card{background:#17171f;border:1px solid #262633;border-radius:18px;overflow:hidden;cursor:pointer;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:#f5c542}
+.cover{height:260px;background:linear-gradient(160deg,#f5c542,#7a5410);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#111;font-size:25px;font-weight:900}
+.cover img{width:100%;height:100%;object-fit:cover}.cover.hasImg{padding:0}
+.info{padding:16px}.info h3{font-size:18px;margin-bottom:7px}.meta{color:#aaa;font-size:14px;line-height:1.5}
+.badge{display:inline-block;background:#f5c542;color:#111;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:900;margin-bottom:9px}
+.contest{background:linear-gradient(135deg,#f5c542,#b97d0a);color:#111;border-radius:24px;padding:35px;text-align:center}
+.contest h2{font-size:38px}.prize{font-size:46px;font-weight:900;margin:12px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.plan{background:#17171f;border:1px solid #333;border-radius:20px;padding:28px;text-align:center}
+.plan.popular{border:2px solid #f5c542}.price{font-size:36px;font-weight:900;color:#f5c542;margin:15px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;overflow:auto;padding:25px}
+.box{background:#15151d;max-width:800px;margin:auto;border-radius:22px;padding:30px;border:1px solid #333}
+.close{float:right;background:#f5c542;border:0;width:38px;height:38px;border-radius:50%;font-weight:900;cursor:pointer}
+.chapter{background:#1e1e28;padding:18px;border-radius:14px;margin:14px 0;line-height:1.7;white-space:pre-wrap}
+.chapterItem{background:#1e1e28;padding:18px;border-radius:14px;margin:12px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chapterItem:hover{border:1px solid #f5c542}.chapterItem.locked{opacity:.75}.episode{color:#f5c542;margin:26px 0 4px}
+.input{width:100%;padding:15px;border-radius:12px;border:1px solid #333;background:#1e1e28;color:#fff;margin:10px 0;font-size:16px}
+.check{display:flex;align-items:center;gap:10px;color:#f5c542;font-weight:bold;margin:14px 0;cursor:pointer}.check input{width:20px;height:20px}
+.payBox{background:#1e1e28;border:1px solid #f5c542;border-radius:16px;padding:20px;line-height:1.9;margin:16px 0}.payBox b{color:#f5c542;font-size:20px}
+.editorBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.wordcount{color:#aaa;text-align:right;font-size:14px}
+.readerTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.readerText{line-height:1.9;white-space:pre-wrap;font-size:18px;padding:10px 0 25px}
+.readerNav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.coverPreview{width:150px;height:210px;object-fit:cover;border-radius:14px;display:none;margin:10px 0}
+.bookCover{width:170px;height:240px;object-fit:cover;border-radius:16px;margin-bottom:16px}
+footer{text-align:center;color:#888;padding:35px;border-top:1px solid #222}
+.profileWrap{position:relative}
+.profileBtn{display:flex;align-items:center;gap:9px;background:#17171f;color:#fff;border:1px solid #f5c542;padding:7px 14px 7px 7px;border-radius:30px;font-weight:900;cursor:pointer;max-width:190px}
+.profileBtn img,.avatarInit{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#f5c542;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.profileBtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profileMenu{display:none;position:absolute;right:0;top:52px;background:#17171f;border:1px solid #333;border-radius:16px;min-width:210px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:99}
+.profileMenu.open{display:block}
+.profileMenu a,.profileMenu button{display:block;width:100%;box-sizing:border-box;text-align:left;background:none;border:0;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:15px}
+.profileMenu a:hover,.profileMenu button:hover{background:#262633}
+.profileMenu .email{color:#888;font-size:12px;padding:8px 12px;word-break:break-all}
+.bell{position:relative;background:#17171f;border:1px solid #f5c542;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
+.bellCount{position:absolute;top:-6px;right:-6px;background:red;color:#fff;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 5px}
+.comment{background:#1e1e28;padding:14px;border-radius:14px;margin:10px 0;line-height:1.6}
+.comment b{color:#f5c542}.comment small{color:#888}
+.notif{background:#1e1e28;padding:16px;border-radius:14px;margin:10px 0;cursor:pointer;line-height:1.6}
+.notif.unread{border:1px solid #f5c542}
+@media(max-width:650px){.hero h1{font-size:38px}nav{display:none}.logo{font-size:17px;white-space:nowrap}header{gap:8px;padding:10px}.profileBtn{max-width:90px}}
 </style>
 </head>
 <body>
-
-<div id="splash">
-  <canvas id="stars"></canvas>
-  <div class="ring"><img src="logo.png" alt="UNIT logo"></div>
-  <h2><span>U</span><span>N</span><span>I</span><span>T</span></h2>
-  <p>For My Love ❤️</p>
-  <button id="enterBtn" onclick="enterUnit()">Enter UNIT ✨</button>
-</div>
-
-<audio id="music" src="music.mp3" loop></audio>
-
-<nav>
-  <a class="logo" href="index.html"><span class="logoIcon">❤️</span>U<span>NIT</span></a>
-  <div class="links">
-    <a href="christmas.html">Christmas</a>
-    <a href="new-year.html">New Year</a>
-    <a href="message.html">Message</a>
-  </div>
-  <div class="actions">
-    <a class="write" href="message.html">✍️ Ohereza</a>
-    <a class="bell" href="message.html">🔔<b>1</b></a>
-    <a class="profile" href="#"><i>❤️</i> MY LOVE ▾</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <h1>Love. Celebrate. <span>Remember.</span></h1>
-  <p>UNIT is a private home for My Love and special moments. Open Christmas, enter the New Year, read love letters, and send a message from your heart.</p>
-  <div class="cta">
-    <a class="btn gold" href="christmas.html">🎄 Start Christmas</a>
-    <a class="btn outline" href="new-year.html">🎆 Happy New Year</a>
-  </div>
+<header>
+<div class="logo"><img src="logo.jpg" alt="W.Guard Logo">W.<span>Guard</span></div>
+<nav><a href="#books">Books</a><a href="#contest">Contest</a><a href="#plans">Premium</a></nav>
+<button class="btn2" onclick="openWrite()">✍️ Write</button>
+<button class="bell" onclick="openNotifications()">🔔<span class="bellCount" id="bellCount">0</span></button>
+<div class="profileWrap" id="profileWrap"><button class="btn" onclick="openAuth()">Login</button></div>
 </header>
+<div class="hero">
+<h1>Read. Write. <span>Win.</span></h1>
+<p>Rwanda's home for powerful stories. Read free chapters, unlock Premium, and join the writing challenge.</p>
+<button class="btn" onclick="document.getElementById('books').scrollIntoView()">Start Reading</button>
+<button class="btn2" onclick="document.getElementById('contest').scrollIntoView()">Join Contest</button>
+</div>
+<section id="books">
+<h2>📚 Books & Series</h2><p class="sub">Loaded live from your database.</p>
+<div class="tabs">
+<button class="btn2 active" id="tabFull" onclick="setTab('full')">📖 Books</button>
+<button class="btn2" id="tabSeries" onclick="setTab('series')">🎬 Series</button>
+</div>
+<input class="search" id="search" type="text" name="q7x9" autocomplete="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="Search title or author...">
+<div class="grid" id="bookGrid">Loading books...</div>
+</section>
+<section id="contest"><div class="contest" id="contestBox">Loading contest...</div></section>
+<section id="plans">
+<h2>👑 Premium Plans</h2><p class="sub" id="planSub">Unlock every Premium chapter.</p>
+<div class="plans" id="planGrid">Loading plans...</div>
+</section>
 
-<main class="section">
-  <h2>✨ Special Moments</h2>
-  <p class="sub">Every experience is made for one person only. Loaded with love, saved in our database.</p>
+<div class="modal" id="notifModal"><div class="box" style="max-width:550px">
+<button class="close" onclick="document.getElementById('notifModal').style.display='none'">✕</button>
+<h2>🔔 Notifications</h2><p class="sub">New chapters from authors you follow, free subscription.</p>
+<div id="notifList">Loading...</div>
+</div></div>
 
-  <div class="tabs">
-    <button class="tab active">❤️ All Moments</button>
-    <button class="tab">🎄 Christmas</button>
-    <button class="tab">🎆 New Year</button>
-  </div>
+<div class="modal" id="authModal"><div class="box" style="max-width:450px">
+<button class="close" onclick="document.getElementById('authModal').style.display='none'">✕</button>
+<h2 id="authTitle">Login</h2><p class="sub">Welcome to W.Guard Books</p>
+<input class="input" id="authName" placeholder="Full name" style="display:none">
+<input class="input" id="authEmail" type="email" placeholder="Email">
+<input class="input" id="authPass" type="password" placeholder="Password">
+<p id="forgotWrap" style="text-align:right;margin:2px 0 10px"><a href="#" onclick="forgotPassword(event)" style="color:#f5c542;font-weight:bold;text-decoration:none">Forgot password?</a></p>
+<button class="btn" style="width:100%" id="authSubmit" onclick="submitAuth()">Login</button>
+<p style="text-align:center;margin-top:18px;color:#aaa"><span id="authSwitchText">No account?</span>
+<a href="#" style="color:#f5c542;font-weight:bold" onclick="toggleAuth(event)" id="authSwitch">Sign Up</a></p>
+<p id="authMsg" style="text-align:center;margin-top:14px;color:#f5c542"></p>
+</div></div>
 
-  <input class="search" placeholder="Search a moment... Christmas, New Year, Letter">
+<div class="modal" id="payModal"><div class="box" style="max-width:500px">
+<button class="close" onclick="document.getElementById('payModal').style.display='none'">✕</button>
+<h2>👑 Pay Premium</h2><p class="sub" id="payPlanInfo"></p>
+<div class="payBox">Send money to:<br>MTN MoMo: <b>0795 431 925</b><br>Airtel Money: <b>0738 977 665</b><br>Name: <b>Eduard BYIRINGIRO</b></div>
+<p style="color:#aaa;line-height:1.6">After paying, fill below. Premium opens after approval.</p>
+<select class="input" id="payMethod"><option value="mtn_momo">MTN MoMo</option><option value="airtel_money">Airtel Money</option></select>
+<input class="input" id="payPhone" type="tel" placeholder="Phone number you paid with *">
+<input class="input" id="payTx" placeholder="Transaction ID (from SMS)">
+<button class="btn" style="width:100%" id="paySubmit" onclick="submitPayment()">I Have Paid ✅</button>
+<p id="payMsg" style="text-align:center;margin-top:14px;color:#f5c542"></p>
+</div></div>
 
-  <div class="grid">
-    <a class="card" href="christmas.html">
-      <span class="icon">🎄</span>
-      <h3>Merry Christmas</h3>
-      <p>Apology, your name, symbol game, favorite foods, and the choice of your heart.</p>
-      <span class="open">Open →</span>
-    </a>
+<div class="modal" id="writeModal"><div class="box" style="max-width:650px">
+<button class="close" onclick="document.getElementById('writeModal').style.display='none'">✕</button>
+<h2>✍️ Publish Your Story</h2>
+<p class="sub">Full Book has Chapters. Series has Episodes, and each Episode has Chapters.</p>
+<select class="input" id="wType" onchange="updateWriteForm()"><option value="full">📖 Full Book</option><option value="series">🎬 Series</option></select>
+<input class="input" id="wTitle" placeholder="Book title *">
+<input class="input" id="wAuthor" placeholder="Author name *">
+<label style="color:#aaa">📸 Cover image</label>
+<input class="input" id="wCover" type="file" accept="image/*" onchange="previewCover(event)">
+<img class="coverPreview" id="coverPreview">
+<textarea class="input" id="wDesc" rows="3" placeholder="Description"></textarea>
+<select class="input" id="wLang"><option value="rw">Kinyarwanda</option><option value="en">English</option><option value="fr">French</option></select>
+<input class="input" id="wEpisodeTitle" placeholder="Episode 1 title *" value="Episode 1" style="display:none">
+<input class="input" id="wChapterTitle" placeholder="Chapter 1 title *" value="Chapter 1">
+<textarea class="input" id="wContent" rows="10" placeholder="Write Chapter 1 here... *"></textarea>
+<button class="btn" style="width:100%" onclick="publishBook()" id="publishBtn">Publish Book 🚀</button>
+<p id="writeMsg" style="text-align:center;margin-top:14px;color:#f5c542"></p>
+</div></div>
 
-    <a class="card" href="new-year.html">
-      <span class="icon">🎆</span>
-      <h3>Happy New Year</h3>
-      <p>Countdown to 2027, fireworks, reactions, and your first message of the year.</p>
-      <span class="open">Open →</span>
-    </a>
+<div class="modal" id="editorModal"><div class="box" style="max-width:750px">
+<button class="close" onclick="document.getElementById('editorModal').style.display='none'">✕</button>
+<h2 id="editorHeading">✍️ Create Chapter</h2><p class="sub" id="editorSub"></p>
+<input class="input" id="eEpisodeTitle" placeholder="Episode title *" style="display:none">
+<input class="input" id="eTitle" placeholder="Chapter title *">
+<textarea class="input" id="eContent" rows="16" placeholder="Write your chapter here..."></textarea>
+<div class="wordcount"><span id="wordCount">0</span> words</div>
+<textarea class="input" id="eNote" rows="2" placeholder="Author's note (optional)"></textarea>
+<label class="check"><input type="checkbox" id="ePremium"> 👑 Premium chapter (locked for free readers)</label>
+<div class="editorBtns"><button class="btn" onclick="saveEditor(false)">Publish 🚀</button><button class="btn2" onclick="saveEditor(true)">Save Draft</button></div>
+<p id="editorMsg" style="text-align:center;margin-top:14px;color:#f5c542"></p>
+</div></div>
 
-    <a class="card" href="message.html">
-      <span class="icon">💌</span>
-      <h3>Message for Eduard</h3>
-      <p>Choose how you feel and Ohereza a private message. It goes straight to the database.</p>
-      <span class="open">Ohereza →</span>
-    </a>
+<div class="modal" id="readerModal" style="z-index:60"><div class="box" style="max-width:750px">
+<div class="readerTop"><button class="btn2" onclick="closeReader()">← Chapters</button>
+<div><button class="btn2" onclick="changeFont(-2)">A-</button> <button class="btn2" onclick="changeFont(2)">A+</button></div></div>
+<p class="sub" id="readerBook"></p><h2 id="readerTitle"></h2>
+<div class="readerText" id="readerText"></div>
+<button class="btn2" id="likeBtn" onclick="toggleLike()">🤍 Like</button>
+<h3 style="margin:28px 0 6px">💬 Comments</h3>
+<div id="commentList">Loading...</div>
+<textarea class="input" id="commentInput" rows="3" placeholder="Write comment..."></textarea>
+<button class="btn" onclick="postComment()">Post Comment 💬</button>
+<div class="readerNav"><button class="btn2" id="prevBtn" onclick="moveReader(-1)">← Previous</button><button class="btn" id="nextBtn" onclick="moveReader(1)">Next →</button></div>
+</div></div>
 
-    <div class="card soon">
-      <span class="icon">🎂</span>
-      <h3>Birthday &amp; More</h3>
-      <p>Birthday, Valentine, Anniversary and new surprises are coming as we develop UNIT.</p>
-      <span class="open">Coming Soon</span>
-    </div>
-  </div>
-</main>
-
-<footer>UNIT • FOR MY LOVE ONLY • MADE WITH LOVE</footer>
+<input type="file" id="changeCoverInput" accept="image/*" style="display:none" onchange="uploadChangeCover(event)">
+<footer>W.Guard Books © 2026. Built for Rwandan writers and readers.</footer>
+<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
 
 <script>
-const c=document.getElementById("stars"),x=c.getContext("2d");
-let hearts=[];
-function resize(){c.width=innerWidth;c.height=innerHeight}
-addEventListener("resize",resize);resize();
-for(let i=0;i<55;i++)hearts.push({x:Math.random()*c.width,y:Math.random()*c.height,s:Math.random()*16+8,v:Math.random()*.7+.25,o:Math.random()*.7+.2,e:Math.random()>.5?"✨":"❤️"});
-(function draw(){
-  x.clearRect(0,0,c.width,c.height);
-  hearts.forEach(h=>{
-    h.y-=h.v; if(h.y<-30){h.y=c.height+30;h.x=Math.random()*c.width}
-    x.globalAlpha=h.o; x.font=h.s+"px serif"; x.fillText(h.e,h.x,h.y);
-  });
-  x.globalAlpha=1; requestAnimationFrame(draw);
-})();
-
-function enterUnit(){
-  document.getElementById("music").play().catch(()=>{});
-  const splash=document.getElementById("splash");
-  splash.classList.add("hide");
-  setTimeout(()=>splash.remove(),950);
+const SUPABASE_URL='https://twmewtaecjaixolebpiy.supabase.co';
+const SUPABASE_KEY='sb_publishable_0kv0dZTbrR7G1MkHHqQkSg_mVxXSyJV';
+let allBooks=[],allPlans=[],selectedPlan=null,currentTab='full',authMode='login';
+let editor={mode:'chapter',bookId:null,episodeId:null,chapterId:null};
+let currentBook=null,readerChapters=[],readerIndex=0,readerFont=18;
+let hasPremium=false,premiumUntil=null,myProfile=null,liked=false,likeCount=0;
+let session=JSON.parse(localStorage.getItem('wguard_session')||'null');
+function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function slug(t){return t.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-')+'-'+Date.now();}
+function isOwner(book){return session&&session.user&&book&&session.user.id===book.author_id;}
+function isLocked(ch,book){return ch.is_free===false&&!hasPremium&&!isOwner(book);}
+async function refreshSession(){
+  if(!session||!session.refresh_token)return false;
+  try{
+    const res=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
+    const data=await res.json();
+    if(!res.ok||!data.access_token)throw new Error('refresh failed');
+    session=data;localStorage.setItem('wguard_session',JSON.stringify(data));updateAuthBtn();return true;
+  }catch(e){session=null;localStorage.removeItem('wguard_session');updateAuthBtn();return false;}
 }
+async function ensureFreshSession(){if(session&&session.expires_at&&session.expires_at*1000<Date.now()+60000)await refreshSession();}
+async function api(path,retry=true){
+  await ensureFreshSession();
+  const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+(session?session.access_token:SUPABASE_KEY)}});
+  const data=await res.json();
+  if(!res.ok){
+    if(retry&&session&&(res.status===401||String(data.message||'').includes('JWT'))){if(await refreshSession())return api(path,false);}
+    throw new Error(data.message||data.hint||'API error '+res.status);
+  }
+  return data;
+}
+async function writeApi(path,method,body){
+  await ensureFreshSession();
+  const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,{method:method,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'return=representation'},body:body?JSON.stringify(body):undefined});
+  const data=await res.json().catch(()=>[]);
+  if(!res.ok)throw new Error(data.message||data.hint||'Error '+res.status);
+  return data;
+}
+async function loadNotificationsCount(){
+  const el=document.getElementById('bellCount');if(!el)return;
+  if(!session){el.style.display='none';return;}
+  try{
+    const d=await api('notifications?select=id&user_id=eq.'+session.user.id+'&is_read=eq.false');
+    el.textContent=d.length;el.style.display=d.length?'flex':'none';
+  }catch(e){el.style.display='none';}
+}
+async function openNotifications(){
+  if(!session){alert('Login first');openAuth();return;}
+  document.getElementById('notifModal').style.display='block';
+  const box=document.getElementById('notifList');box.innerHTML='Loading...';
+  try{
+    const d=await api('notifications?select=*&user_id=eq.'+session.user.id+'&order=created_at.desc&limit=30');
+    box.innerHTML=d.length?d.map(n=>`<div class="notif ${n.is_read?'':'unread'}" onclick="openNotif('${n.id}','${n.book_id||''}')"><b>${esc(n.title)}</b><br>${esc(n.body||'')}<br><small style="color:#888">${new Date(n.created_at).toLocaleString()}</small></div>`).join(''):'<p class="sub">No notifications yet. Follow an author, free subscription 🔔</p>';
+  }catch(e){box.innerHTML='Error: '+esc(e.message);}
+}
+async function openNotif(id,bookId){
+  try{await writeApi('notifications?id=eq.'+id,'PATCH',{is_read:true});}catch(e){}
+  loadNotificationsCount();
+  document.getElementById('notifModal').style.display='none';
+  if(bookId&&allBooks.some(b=>b.id===bookId))openBook(bookId);
+}
+async function loadLikesAndComments(){
+  const ch=readerChapters[readerIndex];if(!ch)return;
+  try{
+    const likes=await api('chapter_likes?select=user_id&chapter_id=eq.'+ch.id);
+    likeCount=likes.length;liked=!!(session&&likes.some(x=>x.user_id===session.user.id));
+    document.getElementById('likeBtn').textContent=(liked?'❤️ Liked':'🤍 Like')+' • '+likeCount;
+  }catch(e){}
+  const box=document.getElementById('commentList');box.innerHTML='Loading...';
+  try{
+    const comments=await api('comments?select=*&chapter_id=eq.'+ch.id+'&order=created_at.asc');
+    let names={};
+    if(comments.length){
+      const ids=[...new Set(comments.map(c=>c.user_id))];
+      const profiles=await api('profiles?select=id,display_name&id=in.('+ids.join(',')+')').catch(()=>[]);
+      profiles.forEach(p=>names[p.id]=p.display_name);
+    }
+    box.innerHTML=comments.length?comments.map(c=>`<div class="comment"><b>${esc(names[c.user_id]||'Reader')}</b> <small>${new Date(c.created_at).toLocaleDateString()}</small><br>${esc(c.body)}${session&&session.user.id===c.user_id?` <a href="#" style="color:red" onclick="deleteComment(event,'${c.id}')">Delete</a>`:''}</div>`).join(''):'<p class="sub">No comments yet. Be first 💬</p>';
+  }catch(e){box.innerHTML='Error: '+esc(e.message);}
+}
+async function toggleLike(){
+  if(!session){alert('Login first to like');return;}
+  const ch=readerChapters[readerIndex];
+  try{
+    if(liked)await writeApi('chapter_likes?user_id=eq.'+session.user.id+'&chapter_id=eq.'+ch.id,'DELETE');
+    else await writeApi('chapter_likes','POST',{user_id:session.user.id,chapter_id:ch.id});
+    loadLikesAndComments();
+  }catch(e){alert('Error: '+e.message);}
+}
+async function postComment(){
+  if(!session){alert('Login first to comment');return;}
+  const body=document.getElementById('commentInput').value.trim();
+  if(!body)return;
+  try{
+    await ensureProfile();
+    await writeApi('comments','POST',{user_id:session.user.id,chapter_id:readerChapters[readerIndex].id,body:body});
+    document.getElementById('commentInput').value='';
+    loadLikesAndComments();
+  }catch(e){alert('Error: '+e.message);}
+}
+async function deleteComment(e,id){
+  e.preventDefault();
+  if(!confirm('Delete comment?'))return;
+  try{await writeApi('comments?id=eq.'+id,'DELETE');loadLikesAndComments();}catch(err){alert('Error: '+err.message);}
+}
+async function loadPremium(){
+  hasPremium=false;premiumUntil=null;
+  if(session){try{
+    const data=await api('subscriptions?select=*&user_id=eq.'+session.user.id+'&status=eq.active&ends_at=gt.'+new Date().toISOString()+'&order=ends_at.desc&limit=1');
+    if(data.length){hasPremium=true;premiumUntil=data[0].ends_at;}
+  }catch(e){}}
+  const sub=document.getElementById('planSub');
+  if(sub)sub.textContent=hasPremium?'👑 Premium active until '+new Date(premiumUntil).toLocaleDateString():'Unlock every Premium chapter.';
+}
+async function uploadCover(file){
+  await ensureFreshSession();if(!file)return null;
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase();
+  const path=session.user.id+'/'+Date.now()+'.'+ext;
+  const res=await fetch(SUPABASE_URL+'/storage/v1/object/covers/'+path,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':file.type||'image/jpeg'},body:file});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.message||data.error||'Cover upload failed '+res.status);
+  return SUPABASE_URL+'/storage/v1/object/public/covers/'+path;
+}
+function previewCover(e){const f=e.target.files[0],img=document.getElementById('coverPreview');if(f){img.src=URL.createObjectURL(f);img.style.display='block';}}
+function pickChangeCover(){document.getElementById('changeCoverInput').click();}
+async function uploadChangeCover(e){
+  const file=e.target.files[0];if(!file||!currentBook)return;
+  try{
+    await ensureFreshSession();alert('Uploading cover...');
+    const url=await uploadCover(file);
+    const data=await writeApi('books?id=eq.'+currentBook.id,'PATCH',{cover_url:url});
+    if(!data.length)throw new Error('Cover not saved: no permission');
+    currentBook.cover_url=url;
+    const found=allBooks.find(b=>b.id===currentBook.id);if(found)found.cover_url=url;
+    renderBooks();alert('Cover updated 📸🎉');openBook(currentBook.id);
+  }catch(err){alert('Error: '+err.message);}
+  e.target.value='';
+}
+async function loadBooks(){
+  try{
+    allBooks=await api('books?select=*,chapters(count),episodes(count)&status=eq.published&chapters.status=eq.published&episodes.status=eq.published&order=created_at.desc');
+    renderBooks();
+  }catch(e){document.getElementById('bookGrid').innerHTML='Error loading books: '+esc(e.message);}
+}
+function setTab(tab){
+  currentTab=tab;
+  document.getElementById('tabFull').classList.toggle('active',tab==='full');
+  document.getElementById('tabSeries').classList.toggle('active',tab==='series');
+  renderBooks();
+}
+function renderBooks(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const books=allBooks.filter(b=>(b.book_type||'full')===currentTab&&((b.title||'').toLowerCase().includes(q)||(b.author_name||'').toLowerCase().includes(q)));
+  const grid=document.getElementById('bookGrid');
+  if(!books.length){grid.innerHTML=currentTab==='series'?'No series yet. Publish the first Series 🎬':'No books found.';return;}
+  grid.innerHTML=books.map(book=>`
+    <div class="card" onclick="openBook('${book.id}')">
+      <div class="cover ${book.cover_url?'hasImg':''}">${book.cover_url?`<img src="${esc(book.cover_url)}" alt="${esc(book.title)}">`:esc(book.title)}</div>
+      <div class="info">
+        <span class="badge">${book.book_type==='series'?'🎬 SERIES':(book.is_premium?'👑 PREMIUM':'FREE')}</span>
+        <h3>${esc(book.title)}</h3>
+        <div class="meta"><span onclick="event.stopPropagation();location.href='author.html?id=${book.author_id}'" style="color:#f5c542;cursor:pointer">${esc(book.author_name||'W.Guard Writer')}</span><br>${book.book_type==='series'?(book.episodes?.[0]?.count||0)+' episodes • ':''}${book.chapters?.[0]?.count||0} chapters • ${esc(book.language||'rw')}</div>
+      </div>
+    </div>`).join('');
+}
+document.getElementById('search').addEventListener('input',renderBooks);
+function chapterRow(ch,book,idx){
+  const locked=isLocked(ch,book);
+  const ownerBtns=isOwner(book)?`<button class="btn2" style="padding:8px 16px;font-size:20px" onclick="event.stopPropagation();chapterMenu(${idx})">⋮</button>`:'';
+  return `<div class="chapterItem ${locked?'locked':''}" onclick="openReader(${idx})"><span>Chapter ${ch.chapter_number}: ${esc(ch.title)}${ch.is_free===false?' 👑':''}</span>${ownerBtns}<span>${locked?'🔒':'▶'}</span></div>`;
+}
+function chapterMenu(idx){
+  const ch=readerChapters[idx];
+  const choice=prompt('Chapter '+ch.chapter_number+': '+ch.title+'\n\n1 = ✏️ Edit\n2 = 🗑️ Delete\n\nType 1 or 2');
+  if(choice==='1')editChapter(idx);
+  else if(choice==='2')deleteChapter(idx);
+}
+async function openBook(id){
+  const book=allBooks.find(b=>b.id===id);currentBook=book;
+  const modal=document.getElementById('modal'),content=document.getElementById('modalContent');
+  modal.style.display='block';
+  content.innerHTML=`<h2>${esc(book.title)}</h2><p class="sub">Loading...</p>`;
+  try{
+    await loadPremium();
+    const chapters=await api('chapters?select=*&book_id=eq.'+id+'&status=eq.published&order=chapter_number.asc');
+    let html=book.cover_url?`<img class="bookCover" src="${esc(book.cover_url)}">`:'';
+    html+=`<h2>${esc(book.title)}</h2><p class="sub">By <span onclick="location.href='author.html?id=${book.author_id}'" style="color:#f5c542;cursor:pointer">${esc(book.author_name||'W.Guard Writer')}</span></p><p style="line-height:1.7">${esc(book.description||'')}</p>`;
+    if(session)html+=`<br><button class="btn2" onclick="saveBook('${book.id}')">🔖 Save to Library</button> `;
+    if(isOwner(book)){
+      html+=`<br><button class="btn2" onclick="pickChangeCover()">Change Cover 📸</button> `;
+      html+=book.book_type==='series'?`<button class="btn" onclick="addEpisode('${book.id}')">New Episode +</button>`:`<button class="btn" onclick="addChapter('${book.id}',null)">New Chapter +</button>`;
+    }
+    readerChapters=[];
+    if(book.book_type==='series'){
+      const episodes=await api('episodes?select=*&book_id=eq.'+id+'&status=eq.published&order=episode_number.asc');
+      if(!episodes.length)html+='<div class="chapter">No episodes yet.</div>';
+      episodes.forEach(ep=>{
+        html+=`<h3 class="episode">🎬 Episode ${ep.episode_number}: ${esc(ep.title)}</h3>`;
+        if(isOwner(book))html+=`<button class="btn2" onclick="addChapter('${book.id}','${ep.id}')">New Chapter in this Episode +</button>`;
+        const epsChapters=chapters.filter(ch=>ch.episode_id===ep.id);
+        if(!epsChapters.length)html+='<div class="chapter">No chapters in this episode yet.</div>';
+        epsChapters.forEach(ch=>{const idx=readerChapters.length;readerChapters.push({...ch,episode_number:ep.episode_number,episode_title:ep.title});html+=chapterRow(ch,book,idx);});
+      });
+    }else{
+      if(!chapters.length)html+='<div class="chapter">No free chapters yet.</div>';
+      chapters.forEach(ch=>{const idx=readerChapters.length;readerChapters.push(ch);html+=chapterRow(ch,book,idx);});
+    }
+    content.innerHTML=html;
+  }catch(e){content.innerHTML+='<p>Error: '+esc(e.message)+'</p>';}
+}
+async function saveBook(bookId){
+  try{
+    const r=await fetch(SUPABASE_URL+'/rest/v1/saved_books?on_conflict=user_id,book_id',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates,return=representation'},body:JSON.stringify({user_id:session.user.id,book_id:bookId})});
+    const d=await r.json().catch(()=>[]);
+    if(!r.ok)throw new Error(d.message||r.status);
+    alert(d.length?'Saved to My Library 🔖':'Already in your Library 🔖');
+  }catch(e){alert('Error: '+e.message);}
+}
+function openReader(idx){
+  const ch=readerChapters[idx];
+  if(ch&&isLocked(ch,currentBook)){
+    if(confirm('🔒 Premium chapter. Go to Premium plans?')){closeModal();document.getElementById('plans').scrollIntoView();}
+    return;
+  }
+  readerIndex=idx;document.getElementById('readerModal').style.display='block';renderReader();
+}
+function renderReader(){
+  const ch=readerChapters[readerIndex];if(!ch)return;
+  document.getElementById('readerBook').textContent=currentBook.title+(ch.episode_number?' • Episode '+ch.episode_number+': '+ch.episode_title:'');
+  document.getElementById('readerTitle').textContent='Chapter '+ch.chapter_number+': '+ch.title;
+  const t=document.getElementById('readerText');t.textContent=ch.content||'';t.style.fontSize=readerFont+'px';
+  document.getElementById('prevBtn').disabled=readerIndex===0;
+  document.getElementById('nextBtn').disabled=readerIndex===readerChapters.length-1;
+  document.getElementById('readerModal').scrollTop=0;
+  loadLikesAndComments();
+}
+function moveReader(step){
+  const next=readerIndex+step;
+  if(next<0||next>=readerChapters.length)return;
+  if(isLocked(readerChapters[next],currentBook)){openReader(next);return;}
+  readerIndex=next;renderReader();
+}
+function changeFont(step){readerFont=Math.min(30,Math.max(14,readerFont+step));renderReader();}
+function closeReader(){document.getElementById('readerModal').style.display='none';}
+function openEditor(mode,bookId,episodeId){
+  editor={mode:mode,bookId:bookId,episodeId:episodeId||null,chapterId:null};
+  const book=allBooks.find(b=>b.id===bookId);
+  document.getElementById('editorHeading').textContent=mode==='episode'?'🎬 Create a new episode':'✍️ Create Chapter';
+  document.getElementById('editorSub').textContent=book?book.title:'';
+  document.getElementById('eEpisodeTitle').style.display=mode==='episode'?'block':'none';
+  document.getElementById('eEpisodeTitle').value='';document.getElementById('eTitle').value='';
+  document.getElementById('eContent').value='';document.getElementById('eNote').value='';
+  document.getElementById('ePremium').checked=false;document.getElementById('wordCount').textContent='0';
+  document.getElementById('editorMsg').textContent='';
+  document.getElementById('editorModal').style.display='block';
+}
+function addChapter(bookId,episodeId){openEditor('chapter',bookId,episodeId);}
+function addEpisode(bookId){openEditor('episode',bookId,null);}
+function editChapter(idx){
+  const ch=readerChapters[idx];if(!ch)return;
+  editor={mode:'edit',bookId:currentBook.id,episodeId:ch.episode_id||null,chapterId:ch.id};
+  document.getElementById('editorHeading').textContent='✏️ Edit Chapter '+ch.chapter_number;
+  document.getElementById('editorSub').textContent=currentBook.title;
+  document.getElementById('eEpisodeTitle').style.display='none';
+  document.getElementById('eTitle').value=ch.title||'';
+  document.getElementById('eContent').value=ch.content||'';
+  document.getElementById('eNote').value='';
+  document.getElementById('ePremium').checked=ch.is_free===false;
+  document.getElementById('wordCount').textContent=(ch.content||'').trim()?(ch.content||'').trim().split(/\s+/).length:0;
+  document.getElementById('editorMsg').textContent='';
+  document.getElementById('editorModal').style.display='block';
+}
+async function deleteChapter(idx){
+  const ch=readerChapters[idx];if(!ch)return;
+  if(!confirm('Delete Chapter '+ch.chapter_number+': '+ch.title+'?\nThis cannot be undone.'))return;
+  try{
+    const data=await writeApi('chapters?id=eq.'+ch.id,'DELETE');
+    if(!data.length)throw new Error('No permission to delete');
+    alert('Chapter deleted 🗑️');
+    loadBooks();openBook(currentBook.id);
+  }catch(e){alert('Error: '+e.message);}
+}
+document.getElementById('eContent').addEventListener('input',e=>{
+  document.getElementById('wordCount').textContent=e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0;
+});
+async function saveEditor(isDraft){
+  const msg=document.getElementById('editorMsg');
+  const title=document.getElementById('eTitle').value.trim();
+  const text=document.getElementById('eContent').value.trim();
+  const note=document.getElementById('eNote').value.trim();
+  const epTitle=document.getElementById('eEpisodeTitle').value.trim();
+  const isPremium=document.getElementById('ePremium').checked;
+  if(editor.mode==='episode'&&!epTitle){msg.textContent='Fill Episode title';return;}
+  if(!title||!text){msg.textContent='Fill Chapter title and content';return;}
+  msg.textContent=isDraft?'Saving draft...':'Publishing...';
+  try{
+    await ensureFreshSession();
+    const status=isDraft?'draft':'published';
+    const fullText=note?text+'\n\n- Author note: '+note:text;
+    if(editor.mode==='edit'){
+      const data=await writeApi('chapters?id=eq.'+editor.chapterId,'PATCH',{title:title,content:fullText,word_count:text.split(/\s+/).length,status:status,is_free:!isPremium});
+      if(!data.length)throw new Error('No permission to edit');
+      document.getElementById('editorModal').style.display='none';
+      alert(isDraft?'Draft saved 💾':'Chapter updated ✏️🎉');
+      loadBooks();openBook(editor.bookId);return;
+    }
+    let episodeId=editor.episodeId;
+    if(editor.mode==='episode'){
+      const existing=await api('episodes?select=episode_number&book_id=eq.'+editor.bookId+'&order=episode_number.desc&limit=1');
+      const epNum=existing.length?existing[0].episode_number+1:1;
+      const ep=await insertRow('episodes',{book_id:editor.bookId,episode_number:epNum,title:epTitle,slug:slug(epTitle),content:'',status:status});
+      episodeId=ep.id;
+    }
+    const existingCh=await api('chapters?select=chapter_number&book_id=eq.'+editor.bookId+(episodeId?'&episode_id=eq.'+episodeId:'')+'&order=chapter_number.desc&limit=1');
+    const num=existingCh.length?existingCh[0].chapter_number+1:1;
+    await insertRow('chapters',{book_id:editor.bookId,episode_id:episodeId,chapter_number:num,title:title,content:fullText,word_count:text.split(/\s+/).length,status:status,is_free:!isPremium});
+    document.getElementById('editorModal').style.display='none';
+    alert(isDraft?'Draft saved 💾':'Published 🎉');
+    loadBooks();openBook(editor.bookId);
+  }catch(e){msg.textContent='Error: '+e.message;}
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+async function loadContest(){
+  try{
+    const data=await api('contests?select=*&status=eq.active&limit=1');
+    if(!data.length){document.getElementById('contestBox').innerHTML='No active contest.';return;}
+    const c=data[0];
+    document.getElementById('contestBox').innerHTML=`<h2>🏆 ${esc(c.title)}</h2><p>${esc(c.description||'')}</p><div class="prize">${Number(c.prize_pool_rwf||0).toLocaleString()} RWF</div><p><b>Ends:</b> ${new Date(c.ends_at).toLocaleDateString()}</p>`;
+  }catch(e){document.getElementById('contestBox').innerHTML='Contest error: '+esc(e.message);}
+}
+async function loadPlans(){
+  try{
+    allPlans=await api('plans?select=*&is_active=eq.true&order=price_rwf.asc');
+    document.getElementById('planGrid').innerHTML=allPlans.map((p,i)=>`
+      <div class="plan ${i===allPlans.length-1?'popular':''}">
+        <h3>${esc(p.name)}</h3><div class="price">${Number(p.price_rwf).toLocaleString()} RWF</div>
+        <p class="meta">${p.duration_days} days of Premium</p><br>
+        <button class="btn" onclick="choosePlan('${p.id}')">Choose Plan</button>
+      </div>`).join('');
+  }catch(e){document.getElementById('planGrid').innerHTML='Plans error: '+esc(e.message);}
+}
+function choosePlan(planId){
+  if(!session){alert('Please Login first, then pay');openAuth();return;}
+  if(hasPremium){alert('👑 Premium already active until '+new Date(premiumUntil).toLocaleDateString());return;}
+  selectedPlan=allPlans.find(p=>p.id===planId);
+  document.getElementById('payPlanInfo').textContent=selectedPlan.name+' • '+Number(selectedPlan.price_rwf).toLocaleString()+' RWF • '+selectedPlan.duration_days+' days';
+  document.getElementById('payMsg').textContent='';
+  document.getElementById('payModal').style.display='block';
+}
+async function submitPayment(){
+  const msg=document.getElementById('payMsg');
+  const phone=document.getElementById('payPhone').value.trim();
+  if(!selectedPlan){msg.textContent='Choose a plan first';return;}
+  if(phone.replace(/\D/g,'').length<9){msg.textContent='Enter correct phone number';return;}
+  msg.textContent='Sending...';document.getElementById('paySubmit').disabled=true;
+  try{
+    await ensureProfile();
+    await insertRow('payments',{user_id:session.user.id,plan_id:selectedPlan.id,amount:selectedPlan.price_rwf,currency:'RWF',provider:document.getElementById('payMethod').value,phone:phone,transaction_id:document.getElementById('payTx').value.trim()||null,status:'pending'});
+    document.getElementById('payModal').style.display='none';
+    alert('Payment received ✅\nPremium will open after approval. Thank you!');
+  }catch(e){msg.textContent='Error: '+e.message;}
+  document.getElementById('paySubmit').disabled=false;
+}
+async function loadMyProfile(){
+  if(!session||!session.user){updateAuthBtn();return;}
+  try{await ensureProfile();const d=await api('profiles?select=*&id=eq.'+session.user.id);myProfile=d[0]||null;}catch(e){}
+  updateAuthBtn();
+}
+function updateAuthBtn(){
+  const wrap=document.getElementById('profileWrap');if(!wrap)return;
+  if(!session||!session.user){wrap.innerHTML='<button class="btn" onclick="openAuth()">Login</button>';return;}
+  const name=(myProfile&&myProfile.display_name)||session.user.user_metadata?.full_name||session.user.email.split('@')[0];
+  const avatar=(myProfile&&myProfile.avatar_url)?'<img src="'+esc(myProfile.avatar_url)+'">':'<div class="avatarInit">'+esc(name.charAt(0).toUpperCase())+'</div>';
+  wrap.innerHTML='<button class="profileBtn" onclick="toggleProfileMenu(event)">'+avatar+'<span>'+esc(name)+'</span> ▾</button>'+
+    '<div class="profileMenu" id="profileMenu"><div class="email">'+esc(session.user.email)+'</div>'+
+    '<a href="profile.html">👤 My Profile</a><a href="profile.html">⚙️ Settings</a>'+
+    '<a href="library.html">🔖 My Library</a><a href="#plans">👑 Premium</a>'+
+    '<button onclick="logout()">🚪 Logout</button></div>';
+}
+function toggleProfileMenu(e){e.stopPropagation();const m=document.getElementById('profileMenu');if(m)m.classList.toggle('open');}
+document.addEventListener('click',function(){const m=document.getElementById('profileMenu');if(m)m.classList.remove('open');});
+function logout(){localStorage.removeItem('wguard_session');session=null;myProfile=null;hasPremium=false;updateAuthBtn();loadPremium();loadBooks();loadNotificationsCount();alert('Logged out');}
+async function forgotPassword(e){
+  e.preventDefault();
+  const email=document.getElementById('authEmail').value.trim();
+  const msg=document.getElementById('authMsg');
+  if(!email){msg.textContent='Enter your email first, then click Forgot password';return;}
+  msg.textContent='Sending reset email...';
+  try{
+    const redirect=location.origin+location.pathname;
+    const res=await fetch(SUPABASE_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email})});
+    if(!res.ok){const d=await res.json().catch(()=>({}));throw new Error(d.msg||d.message||'Error '+res.status);}
+    msg.textContent='✅ Check your email, click reset link';
+  }catch(err){msg.textContent='Error: '+err.message;}
+}
+async function checkRecovery(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('type')!=='recovery'||!h.get('access_token'))return;
+  const pw=prompt('Enter new password (6+ characters):');
+  if(!pw||pw.length<6){alert('Password too short');return;}
+  const body={};body['pass'+'word']=pw;
+  const res=await fetch(SUPABASE_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+h.get('access_token'),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(res.ok){alert('Password changed ✅ Now Login');history.replaceState(null,'',location.pathname);openAuth();}
+  else alert('Reset failed, request new link');
+}
+function openAuth(){if(session)return;document.getElementById('authModal').style.display='block';}
+function toggleAuth(e){
+  e.preventDefault();authMode=authMode==='login'?'signup':'login';
+  document.getElementById('authTitle').textContent=authMode==='login'?'Login':'Sign Up';
+  document.getElementById('authSubmit').textContent=authMode==='login'?'Login':'Create Account';
+  document.getElementById('authName').style.display=authMode==='signup'?'block':'none';
+  document.getElementById('forgotWrap').style.display=authMode==='login'?'block':'none';
+  document.getElementById('authSwitch').textContent=authMode==='login'?'Sign Up':'Login';
+  document.getElementById('authSwitchText').textContent=authMode==='login'?'No account?':'Already have account?';
+  document.getElementById('authMsg').textContent='';
+}
+async function submitAuth(){
+  const email=document.getElementById('authEmail').value.trim();
+  const pw=document.getElementById('authPass').value;
+  const name=document.getElementById('authName').value.trim();
+  const msg=document.getElementById('authMsg');msg.textContent='Please wait...';
+  const url=authMode==='signup'?SUPABASE_URL+'/auth/v1/signup':SUPABASE_URL+'/auth/v1/token?grant_type='+'pass'+'word';
+  const body={email:email};body['pass'+'word']=pw;
+  if(authMode==='signup')body.data={full_name:name};
+  try{
+    const res=await fetch(url,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const data=await res.json();
+    if(!res.ok){msg.textContent=data.msg||data.message||data.error_description||'Error, try again';return;}
+    if(data.access_token){
+      session=data;localStorage.setItem('wguard_session',JSON.stringify(data));
+      document.getElementById('authModal').style.display='none';
+      alert('Welcome to W.Guard Books 🎉');
+      await loadMyProfile();loadPremium();loadBooks();loadNotificationsCount();
+    }else{
+      msg.textContent='Account created. Now Login.';authMode='login';
+      document.getElementById('authTitle').textContent='Login';
+      document.getElementById('authSubmit').textContent='Login';
+      document.getElementById('authName').style.display='none';
+      document.getElementById('forgotWrap').style.display='block';
+    }
+  }catch(e){msg.textContent='Network error: '+e.message;}
+}
+function openWrite(){
+  if(!session){alert('Please Login first to publish');openAuth();return;}
+  document.getElementById('writeModal').style.display='block';
+}
+function updateWriteForm(){
+  const isSeries=document.getElementById('wType').value==='series';
+  document.getElementById('wEpisodeTitle').style.display=isSeries?'block':'none';
+  document.getElementById('wTitle').placeholder=isSeries?'Series title *':'Book title *';
+  document.getElementById('publishBtn').textContent=isSeries?'Publish Series 🚀':'Publish Book 🚀';
+}
+async function insertRow(table,row){
+  const data=await writeApi(table,'POST',row);
+  return data[0];
+}
+async function ensureProfile(){
+  await ensureFreshSession();
+  if(!session||!session.user)return;
+  const displayName=session.user.user_metadata?.full_name||session.user.email.split('@')[0];
+  await fetch(SUPABASE_URL+'/rest/v1/users',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates'},body:JSON.stringify({id:session.user.id,full_name:displayName,username:session.user.email.split('@')[0]+'_'+session.user.id.slice(0,6),email:session.user.email})}).catch(()=>{});
+  await fetch(SUPABASE_URL+'/rest/v1/profiles',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates'},body:JSON.stringify({id:session.user.id,display_name:displayName,role:'reader'})}).catch(()=>{});
+}
+async function publishBook(){
+  const msg=document.getElementById('writeMsg');
+  const type=document.getElementById('wType').value;
+  const title=document.getElementById('wTitle').value.trim();
+  const author=document.getElementById('wAuthor').value.trim();
+  const content=document.getElementById('wContent').value.trim();
+  if(!title||!author||!content){msg.textContent='Fill title, Author name, and Chapter 1';return;}
+  msg.textContent='Publishing...';document.getElementById('publishBtn').disabled=true;
+  try{
+    await ensureProfile();
+    const coverFile=document.getElementById('wCover').files[0];
+    let coverUrl=null;
+    if(coverFile){msg.textContent='Uploading cover...';coverUrl=await uploadCover(coverFile);}
+    const book=await insertRow('books',{title:title,author_name:author,author_id:session.user.id,book_type:type,cover_url:coverUrl,description:document.getElementById('wDesc').value.trim(),language:document.getElementById('wLang').value,is_premium:false,status:'published',total_chapters:1});
+    let episodeId=null;
+    if(type==='series'){
+      const epTitle=document.getElementById('wEpisodeTitle').value.trim()||'Episode 1';
+      const ep=await insertRow('episodes',{book_id:book.id,episode_number:1,title:epTitle,slug:slug(epTitle),content:'',status:'published'});
+      episodeId=ep.id;
+    }
+    await insertRow('chapters',{book_id:book.id,episode_id:episodeId,chapter_number:1,title:document.getElementById('wChapterTitle').value.trim()||'Chapter 1',content:content,status:'published',is_free:true});
+    msg.textContent='Published 🎉';
+    document.getElementById('writeModal').style.display='none';
+    alert(type==='series'?'Your Series is live 🎬':'Your book is live 🎉');
+    setTab(type);loadBooks();document.getElementById('books').scrollIntoView();
+  }catch(e){msg.textContent='Error: '+e.message;}
+  document.getElementById('publishBtn').disabled=false;
+}
+(async function init(){
+  document.getElementById('search').value='';
+  await checkRecovery();
+  await ensureFreshSession();
+  await loadMyProfile();
+  await loadPremium();
+  loadNotificationsCount();
+  loadBooks().then(()=>{
+    const bookId=new URLSearchParams(location.search).get('book');
+    if(bookId&&allBooks.some(b=>b.id===bookId))openBook(bookId);
+  });
+  loadContest();
+  loadPlans();
+})();
 </script>
-<script src="config.js"></script>
 </body>
 </html>
