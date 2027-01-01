@@ -3,669 +3,499 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W.Guard Books | Read. Write. Win.</title>
-<link rel="icon" href="logo.jpg">
+<title>For Mamy Only</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0b0f;color:#fff}
-header{position:sticky;top:0;background:#111118;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid #222;gap:10px}
-.logo{font-size:28px;font-weight:900;display:flex;align-items:center;gap:12px}
-.logo span{color:#f5c542}.logo img{height:48px;width:48px;object-fit:contain;border-radius:12px}
-nav a{color:#ddd;text-decoration:none;margin-left:20px;font-weight:bold}
-.hero{padding:70px 5%;text-align:center;background:radial-gradient(circle at top,#3a2d05,#0b0b0f 65%)}
-.hero h1{font-size:52px;line-height:1.1}.hero h1 span{color:#f5c542}
-.hero p{color:#ccc;margin:18px auto;max-width:650px;font-size:18px}
-.btn{background:#f5c542;color:#111;border:0;padding:14px 26px;border-radius:30px;font-weight:900;cursor:pointer}
-.btn2{background:transparent;color:#f5c542;border:2px solid #f5c542;padding:12px 24px;border-radius:30px;font-weight:900;cursor:pointer}
-.btn2.active{background:#f5c542;color:#111}.btn:disabled,.btn2:disabled{opacity:.35;cursor:not-allowed}
-section{padding:45px 5%}h2{font-size:32px;margin-bottom:8px}.sub{color:#aaa;margin-bottom:24px}
-.search{width:100%;max-width:600px;padding:15px 20px;border-radius:30px;border:1px solid #333;background:#17171f;color:#fff;font-size:16px;margin-bottom:25px}
-.tabs{display:flex;gap:12px;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
-.card{background:#17171f;border:1px solid #262633;border-radius:18px;overflow:hidden;cursor:pointer;transition:.25s}
-.card:hover{transform:translateY(-6px);border-color:#f5c542}
-.cover{height:260px;background:linear-gradient(160deg,#f5c542,#7a5410);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#111;font-size:25px;font-weight:900}
-.cover img{width:100%;height:100%;object-fit:cover}.cover.hasImg{padding:0}
-.info{padding:16px}.info h3{font-size:18px;margin-bottom:7px}.meta{color:#aaa;font-size:14px;line-height:1.5}
-.badge{display:inline-block;background:#f5c542;color:#111;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:900;margin-bottom:9px}
-.contest{background:linear-gradient(135deg,#f5c542,#b97d0a);color:#111;border-radius:24px;padding:35px;text-align:center}
-.contest h2{font-size:38px}.prize{font-size:46px;font-weight:900;margin:12px}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.plan{background:#17171f;border:1px solid #333;border-radius:20px;padding:28px;text-align:center}
-.plan.popular{border:2px solid #f5c542}.price{font-size:36px;font-weight:900;color:#f5c542;margin:15px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;overflow:auto;padding:25px}
-.box{background:#15151d;max-width:800px;margin:auto;border-radius:22px;padding:30px;border:1px solid #333}
-.close{float:right;background:#f5c542;border:0;width:38px;height:38px;border-radius:50%;font-weight:900;cursor:pointer}
-.chapter{background:#1e1e28;padding:18px;border-radius:14px;margin:14px 0;line-height:1.7;white-space:pre-wrap}
-.chapterItem{background:#1e1e28;padding:18px;border-radius:14px;margin:12px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.chapterItem:hover{border:1px solid #f5c542}.chapterItem.locked{opacity:.75}.episode{color:#f5c542;margin:26px 0 4px}
-.input{width:100%;padding:15px;border-radius:12px;border:1px solid #333;background:#1e1e28;color:#fff;margin:10px 0;font-size:16px}
-.check{display:flex;align-items:center;gap:10px;color:#f5c542;font-weight:bold;margin:14px 0;cursor:pointer}.check input{width:20px;height:20px}
-.payBox{background:#1e1e28;border:1px solid #f5c542;border-radius:16px;padding:20px;line-height:1.9;margin:16px 0}.payBox b{color:#f5c542;font-size:20px}
-.editorBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.wordcount{color:#aaa;text-align:right;font-size:14px}
-.readerTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.readerText{line-height:1.9;white-space:pre-wrap;font-size:18px;padding:10px 0 25px}
-.readerNav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
-.coverPreview{width:150px;height:210px;object-fit:cover;border-radius:14px;display:none;margin:10px 0}
-.bookCover{width:170px;height:240px;object-fit:cover;border-radius:16px;margin-bottom:16px}
-footer{text-align:center;color:#888;padding:35px;border-top:1px solid #222}
-.profileWrap{position:relative}
-.profileBtn{display:flex;align-items:center;gap:9px;background:#17171f;color:#fff;border:1px solid #f5c542;padding:7px 14px 7px 7px;border-radius:30px;font-weight:900;cursor:pointer;max-width:190px}
-.profileBtn img,.avatarInit{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#f5c542;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
-.profileBtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.profileMenu{display:none;position:absolute;right:0;top:52px;background:#17171f;border:1px solid #333;border-radius:16px;min-width:210px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:99}
-.profileMenu.open{display:block}
-.profileMenu a,.profileMenu button{display:block;width:100%;box-sizing:border-box;text-align:left;background:none;border:0;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:15px}
-.profileMenu a:hover,.profileMenu button:hover{background:#262633}
-.profileMenu .email{color:#888;font-size:12px;padding:8px 12px;word-break:break-all}
-.bell{position:relative;background:#17171f;border:1px solid #f5c542;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
-.bellCount{position:absolute;top:-6px;right:-6px;background:red;color:#fff;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 5px}
-.comment{background:#1e1e28;padding:14px;border-radius:14px;margin:10px 0;line-height:1.6}
-.comment b{color:#f5c542}.comment small{color:#888}
-.notif{background:#1e1e28;padding:16px;border-radius:14px;margin:10px 0;cursor:pointer;line-height:1.6}
-.notif.unread{border:1px solid #f5c542}
-@media(max-width:650px){.hero h1{font-size:38px}nav{display:none}.logo{font-size:22px}.profileBtn{max-width:130px}}
-@media(max-width:650px){
-  header{gap:8px;padding:0 10px}
-  header>*{min-width:0}
-  .logo{font-size:17px;white-space:nowrap}
-  header form{flex:1;min-width:0}
-  header input{width:100%;min-width:0}
-  .profileBtn{max-width:90px}
-}
-#modal{z-index:50}
-#readerModal{z-index:60}
-#editorModal,#writeModal{z-index:80}
-#authModal,#payModal,#notifModal{z-index:90}
-.cover img,.bookCover,.coverPreview{object-fit:contain;background:#111}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:#1a0505;display:flex;justify-content:center;align-items:center;min-height:100dvh}
+#app{position:relative;width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9));overflow:hidden;background:#200204;margin:auto}
+#loader{position:absolute;inset:0;z-index:200;background:#200204;color:#ffe9a8;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:22px;gap:14px}
+#loader.hide{display:none}
+.spin{width:46px;height:46px;border:4px solid rgba(255,217,107,.25);border-top-color:gold;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#miniLogo{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:44px;object-fit:cover;border-radius:50%;border:2px solid gold;z-index:95;pointer-events:none;box-shadow:0 0 14px rgba(255,190,0,.7)}
+.screen{position:absolute;inset:0;display:none}
+.screen.active{display:block}
+.screen img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{position:absolute;left:12%;width:76%;height:7%;border:2px solid gold;border-radius:40px;background:rgba(120,0,0,.9);color:#ffe9a8;font-size:20px;cursor:pointer;box-shadow:0 0 18px rgba(255,190,0,.7);z-index:60}
+.ghost{background:transparent;border:0;color:transparent;box-shadow:none}
+.input,.area{position:absolute;z-index:60;outline:none;resize:none}
+.msg{position:absolute;left:8%;width:84%;text-align:center;color:#fff;text-shadow:0 2px 8px #000;font-size:18px;z-index:60}
+#count{position:absolute;top:48.5%;left:8%;width:84%;display:flex;z-index:60;color:#5a1600;font-size:28px;line-height:1;font-weight:bold;background:linear-gradient(90deg,#b8860b,gold,#ffe9a8,gold,#b8860b);border:2px solid #ffe9a8;border-radius:16px;padding:12px 18px;box-shadow:0 0 18px rgba(255,190,0,.8)}
+#count>div{text-align:center;width:25%}
+#snow{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.55}
+.sparkle{position:absolute;width:3px;height:3px;border-radius:50%;background:gold;box-shadow:0 0 8px gold;pointer-events:none;z-index:51;opacity:.7;animation:twinkle 1.6s infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:.8;transform:scale(1.3)}}
+.grid{position:absolute;display:grid;grid-template-columns:repeat(3,1fr);z-index:60}
+.choice{cursor:pointer;position:relative;background:transparent;border:0;color:transparent}
+.choice.selected{outline:none;box-shadow:none;background:transparent}
+#s10 .choice{border-radius:40px}
+.foodHit{position:absolute;background:transparent;border:0;color:transparent;cursor:pointer;z-index:60}
+.badge{position:absolute;top:2px;right:2px;background:red;color:white;border:2px solid gold;width:28px;height:28px;border-radius:50%;font-size:16px;line-height:25px;text-align:center}
+#goldCurve{position:absolute;left:0;top:13%;width:100%;height:51%;z-index:60;pointer-events:none;overflow:visible}
+#goldCurve .mask{fill:none;stroke:rgba(45,2,4,.96);stroke-width:9;stroke-linecap:round}
+#goldCurve .mask2{fill:none;stroke:rgba(90,10,8,.55);stroke-width:11;stroke-linecap:round}
+#goldCurve text{fill:#ffe27a;font-size:3.7px;font-weight:bold;font-style:italic;letter-spacing:.2px;stroke:rgba(60,20,0,.85);stroke-width:.25px;paint-order:stroke}
+.poemBox{position:absolute;z-index:60;overflow-y:auto;padding:14px 16px;border:2px solid rgba(255,190,60,.95);border-radius:18px;background:#4d030c;box-shadow:0 0 22px rgba(255,150,0,.7);color:#fff8e7;text-align:center;line-height:1.5;scrollbar-width:none}
+.poemBox::-webkit-scrollbar{display:none}
+.poemBox h2{color:#ffd76b;margin-bottom:10px;font-style:italic}
+.poemBox p{margin-bottom:11px}
+#bottomBox{left:16%;width:68%;top:63%;height:20%;font-size:15px}
+#bottomBox h2{font-size:20px}
+.popupShade{position:absolute;inset:0;z-index:55;background:rgba(20,0,2,.72);backdrop-filter:blur(3px)}
+.popupCard{position:absolute;left:9%;width:82%;top:20%;height:58%;z-index:60;background:rgba(80,3,12,.97);border:2px solid gold;border-radius:26px;box-shadow:0 0 34px rgba(255,170,0,.85);padding:24px 20px;text-align:center;animation:pop .45s ease}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.popupCard h2{color:#ffe27a;font-size:25px;font-style:italic;line-height:1.35;margin-bottom:18px}
+.popupCard .sub{color:#fff3d6;font-size:15px;line-height:1.4;margin-bottom:16px}
+.popupArea{position:relative;left:0;width:100%;height:48%;background:rgba(255,248,230,.97);border:2px solid rgba(255,190,60,.9);border-radius:20px;color:#5a1600;font-size:17px;padding:14px}
+.popupArea::placeholder{color:#8a5a3a;font-style:italic}
+.popupCard .btn{position:relative;left:10%;width:80%;height:52px;margin-top:16px}
+.popupCount{text-align:right;color:#e8c98a;font-size:13px;margin-top:6px}
+#wish2027{left:20%;width:60%;top:57.5%;height:16%;background:transparent;border:0;color:#5a1600;font-size:16px;padding:8px}
+#wish2027::placeholder{color:#7a6a55;font-style:italic}
+.counter{position:absolute;z-index:61;text-align:right;font-size:13px;padding:2px 4px}
+.choicePopup{left:6%;width:88%;top:13%;height:74%;padding:24px 16px}
+.choicePopup h2{font-size:27px;margin-bottom:6px}
+.feelCards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feelCard{position:relative;height:230px;border-radius:22px;border:2px solid rgba(255,190,60,.75);background:rgba(255,248,230,.96);color:#4a1200;cursor:pointer;padding:18px 8px;text-align:center}
+.feelCard .icon{font-size:44px;display:block;margin-bottom:12px}
+.feelCard b{font-size:18px;line-height:1.25;display:block;margin-bottom:10px}
+.feelCard span{font-size:13px;line-height:1.35;display:block;color:#6a3a1a}
+.feelCard .select{margin:16px auto 0;width:92px;padding:7px 0;border:2px solid #b8860b;border-radius:30px;color:#7a4a00;font-weight:bold}
+.choicePopup .btn{height:54px;margin-top:20px}
+#feelMsg{position:relative;left:0;width:100%;margin-top:10px;font-size:14px}
+.writePopup{top:14%;height:72%}
+.finalPopup{top:22%;height:54%}
+.finalPopup .icon{font-size:54px;display:block;margin-bottom:14px}
+#topBar{position:absolute;top:0;left:0;width:100%;z-index:90;padding:10px 14px;display:flex;align-items:center;gap:12px}
+#topBar.hide{display:none}
+#backBtn{display:none;width:42px;height:42px;border-radius:50%;border:2px solid gold;background:rgba(80,3,12,.88);color:#ffe9a8;font-size:22px;cursor:pointer;flex:none;box-shadow:0 0 14px rgba(255,190,0,.6)}
+#progressWrap{flex:1;height:8px;background:rgba(255,255,255,.25);border-radius:20px;overflow:hidden}
+#progressBar{height:100%;width:10%;background:linear-gradient(90deg,#b8860b,gold,#ffe9a8);border-radius:20px;transition:width .5s ease}
+#heartMark{color:#ffe9a8;font-size:18px;text-shadow:0 2px 8px #000;flex:none;cursor:pointer}
+.apologyCard{top:16%;height:68%;display:flex;flex-direction:column;justify-content:center}
+.apologyCard .sub{font-size:17px;line-height:1.7;text-align:center}
+.nyCard{position:absolute;left:7%;width:86%;top:13%;z-index:65;text-align:center;padding:26px 20px;border:2px solid gold;border-radius:30px;background:rgba(70,2,10,.9);box-shadow:0 0 40px rgba(255,190,0,.85);animation:pop .6s ease}
+.nyCard .year{font-size:58px;color:#ffe27a;font-weight:bold;text-shadow:0 0 24px gold;line-height:1}
+.nyCard h1{color:white;font-size:34px;font-style:italic;margin:8px 0}
+.nyCard h2{color:#ffd76b;font-size:24px;margin:12px 0}
+.nyCard p{color:#fff3d6;font-size:16px;line-height:1.65;margin-bottom:12px}
+.nyCard .btn{position:relative;left:5%;width:90%;height:54px;margin-top:12px;font-weight:bold}
+#fireworks{position:absolute;inset:0;z-index:62;pointer-events:none}
+.floatHeart{position:absolute;z-index:66;font-size:24px;pointer-events:none;animation:floatUp 3.5s ease-out forwards}
+@keyframes floatUp{to{transform:translateY(-320px) scale(1.5) rotate(20deg);opacity:0}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo"><img src="logo.jpg" alt="W.Guard Logo">W.<span>Guard</span></div>
-<nav><a href="#books">Books</a><a href="#contest">Contest</a><a href="#plans">Premium</a></nav>
-<button class="btn2" onclick="openWrite()">✍️ Write</button>
-<button class="bell" onclick="openNotifications()">🔔<span class="bellCount" id="bellCount">0</span></button>
-<div class="profileWrap" id="profileWrap"><button class="btn" onclick="openAuth()">Login</button></div>
-</header>
-<div class="hero">
-<h1>Read. Write. <span>Win.</span></h1>
-<p>Rwanda's home for powerful stories. Read free chapters, unlock Premium, and join the writing challenge.</p>
-<button class="btn" onclick="document.getElementById('books').scrollIntoView()">Start Reading</button>
-<button class="btn2" onclick="document.getElementById('contest').scrollIntoView()">Join Contest</button>
-</div>
-<section id="books">
-<h2>📚 Books & Series</h2><p class="sub">Loaded live from your database.</p>
-<div class="tabs">
-<button class="btn2 active" id="tabFull" onclick="setTab('full')">📖 Books</button>
-<button class="btn2" id="tabSeries" onclick="setTab('series')">🎬 Series</button>
-</div>
-<input class="search" id="search" type="text" name="q7x9" autocomplete="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="Search title or author...">
-<div class="grid" id="bookGrid">Loading books...</div>
-</section>
-<section id="contest"><div class="contest" id="contestBox">Loading contest...</div></section>
-<section id="plans">
-<h2>👑 Premium Plans</h2><p class="sub" id="planSub">Unlock every Premium chapter.</p>
-<div class="plans" id="planGrid">Loading plans...</div>
+<div id="app">
+<div id="loader"><img src="logo.png" style="width:150px;border-radius:20px"><div class="spin"></div><div>Loading... ❤️</div></div>
+<img id="miniLogo" src="logo.png">
+<canvas id="snow"></canvas>
+<div id="topBar" class="hide"><button id="backBtn" onclick="goBack()">←</button><div id="progressWrap"><div id="progressBar"></div></div><div id="heartMark">❤️</div></div>
+
+<section class="screen active" id="s02"><img class="bg" src="02.jpg">
+<button class="btn ghost" style="left:7%;width:42%;bottom:4.5%;height:8%" onclick="go('sApology')"></button>
+<button class="btn ghost" style="left:51%;width:42%;bottom:4.5%;height:8%" onclick="startNY()"></button>
 </section>
 
-<div class="modal" id="notifModal"><div class="box" style="max-width:550px">
-<button class="close" onclick="document.getElementById('notifModal').style.display='none'">✕</button>
-<h2>🔔 Notifications</h2><p class="sub">New chapters from authors you follow, free subscription.</p>
-<div id="notifList">Loading...</div>
-</div></div>
+<section class="screen" id="sApology"><img class="bg" src="01.jpg">
+<div class="popupShade"></div>
+<div class="popupCard apologyCard">
+<h2>Mbanje nsabye imbabazi</h2>
+<div class="sub">Ibi nari narabiteguye mbere, ariko sinabashije kubikugezaho igihe cyari gikwiye.<br><br>Si uko bitari bifite agaciro. Ahubwo ni uko nifuzaga ko bikugeraho mu buryo bwiza.<br><br>Nizere ko wagize Noheli nziza, kandi ko uri amahoro.<br><br>Ibi si ibyo kugushyiraho igitutu. Ni ubutumwa bwari bugenewe wowe, nifuzaga ko bugera aho bugenewe.</div>
+<button class="btn" onclick="go('s04')">Komeza ❤️</button>
+</div>
+</section>
 
-<div class="modal" id="authModal"><div class="box" style="max-width:450px">
-<button class="close" onclick="document.getElementById('authModal').style.display='none'">✕</button>
-<h2 id="authTitle">Login</h2><p class="sub">Welcome to W.Guard Books</p>
-<input class="input" id="authName" placeholder="Full name" style="display:none">
-<input class="input" id="authEmail" type="email" placeholder="Email">
-<input class="input" id="authPass" type="password" placeholder="Password">
-<button class="btn" style="width:100%" id="authSubmit" onclick="submitAuth()">Login</button>
-<p style="text-align:center;margin-top:18px;color:#aaa"><span id="authSwitchText">No account?</span>
-<a href="#" style="color:#f5c542;font-weight:bold" onclick="toggleAuth(event)" id="authSwitch">Sign Up</a></p>
-<p id="authMsg" style="text-align:center;margin-top:14px;color:#f5c542"></p>
-</div></div>
+<section class="screen" id="s04"><img class="bg" src="04.jpg">
+<input class="input" id="xmasName" autocomplete="off" style="top:34.5%;left:18%;width:64%;height:8%;background:#3d0a10;border:0;border-radius:12px;color:white;text-align:center;font-size:28px;text-shadow:0 2px 8px #000" placeholder="Type your name here">
+<button class="btn ghost" style="left:30%;width:40%;bottom:17%;height:16%" onclick="checkName('xmasName','xmasMsg','s06')"></button>
+<div class="msg" id="xmasMsg" style="bottom:8%"></div>
+</section>
 
-<div class="modal" id="payModal"><div class="box" style="max-width:500px">
-<button class="close" onclick="document.getElementById('payModal').style.display='none'">✕</button>
-<h2>👑 Pay Premium</h2><p class="sub" id="payPlanInfo"></p>
-<div class="payBox">Send money to:<br>MTN MoMo: <b>0795 431 925</b><br>Airtel Money: <b>0738 977 665</b><br>Name: <b>Eduard BYIRINGIRO</b></div>
-<p style="color:#aaa;line-height:1.6">After paying, fill below. Premium opens after approval.</p>
-<select class="input" id="payMethod"><option value="mtn_momo">MTN MoMo</option><option value="airtel_money">Airtel Money</option></select>
-<input class="input" id="payPhone" type="tel" placeholder="Phone number you paid with *">
-<input class="input" id="payTx" placeholder="Transaction ID (from SMS)">
-<button class="btn" style="width:100%" id="paySubmit" onclick="submitPayment()">I Have Paid ✅</button>
-<p id="payMsg" style="text-align:center;margin-top:14px;color:#f5c542"></p>
-</div></div>
+<section class="screen" id="sNY1"><img class="bg" src="NY1.jpg"><div id="count"></div></section>
 
-<div class="modal" id="writeModal"><div class="box" style="max-width:650px">
-<button class="close" onclick="document.getElementById('writeModal').style.display='none'">✕</button>
-<h2>✍️ Publish Your Story</h2>
-<p class="sub">Full Book has Chapters. Series has Episodes, and each Episode has Chapters.</p>
-<select class="input" id="wType" onchange="updateWriteForm()"><option value="full">📖 Full Book</option><option value="series">🎬 Series</option></select>
-<input class="input" id="wTitle" placeholder="Book title *">
-<input class="input" id="wAuthor" placeholder="Author name *">
-<label style="color:#aaa">📸 Cover image</label>
-<input class="input" id="wCover" type="file" accept="image/*" onchange="previewCover(event)">
-<img class="coverPreview" id="coverPreview">
-<textarea class="input" id="wDesc" rows="3" placeholder="Description"></textarea>
-<select class="input" id="wLang"><option value="rw">Kinyarwanda</option><option value="en">English</option><option value="fr">French</option></select>
-<input class="input" id="wEpisodeTitle" placeholder="Episode 1 title *" value="Episode 1" style="display:none">
-<input class="input" id="wChapterTitle" placeholder="Chapter 1 title *" value="Chapter 1">
-<textarea class="input" id="wContent" rows="10" placeholder="Write Chapter 1 here... *"></textarea>
-<button class="btn" style="width:100%" onclick="publishBook()" id="publishBtn">Publish Book 🚀</button>
-<p id="writeMsg" style="text-align:center;margin-top:14px;color:#f5c542"></p>
-</div></div>
+<section class="screen" id="sNY2"><img class="bg" src="NY2.jpg">
+<input class="input" id="nyName" autocomplete="off" style="left:14%;width:72%;bottom:24%;height:6.5%;border:2px solid gold;border-radius:24px;background:rgba(255,248,230,.96);color:#5a1600;text-align:center;font-size:19px" placeholder="Type your name here">
+<button class="btn" style="bottom:14%" onclick="checkName('nyName','nyMsg','sNYDone')">Verify ✨</button>
+<div class="msg" id="nyMsg" style="bottom:8%"></div>
+</section>
 
-<div class="modal" id="editorModal" style="z-index:9999">
-<button class="close" onclick="document.getElementById('editorModal').style.display='none'">✕</button>
-<h2 id="editorHeading">✍️ Create Chapter</h2><p class="sub" id="editorSub"></p>
-<input class="input" id="eEpisodeTitle" placeholder="Episode title *" style="display:none">
-<input class="input" id="eTitle" placeholder="Chapter title *">
-<textarea class="input" id="eContent" rows="16" placeholder="Write your chapter here..."></textarea>
-<div class="wordcount"><span id="wordCount">0</span> words</div>
-<textarea class="input" id="eNote" rows="2" placeholder="Author's note (optional)"></textarea>
-<label class="check"><input type="checkbox" id="ePremium"> 👑 Premium chapter (locked for free readers)</label>
-<div class="editorBtns"><button class="btn" onclick="saveEditor(false)">Publish 🚀</button><button class="btn2" onclick="saveEditor(true)">Save Draft</button></div>
-<p id="editorMsg" style="text-align:center;margin-top:14px;color:#f5c542"></p>
-</div></div>
+<section class="screen" id="sNYDone"><img class="bg" src="NY2.jpg">
+<canvas id="fireworks"></canvas>
+<div class="nyCard">
+<div style="font-size:42px">🎆 ❤️ 🎇</div>
+<h1>Happy New Year</h1>
+<div class="year">2027</div>
+<h2 id="nyGreetingName">Mamy wanjye ❤️</h2>
+<p>Umwaka mushya uje, ariko ikintu kimwe ntikihindutse: agaciro ufite mu mutima wanjye.</p>
+<p>Nkwifurije amahoro, ubuzima bwiza, ibyishimo byinshi, n’inzozi zawe zose zisohore. Buri munsi wa 2027 ukuzanire impamvu yo kumwenyura.</p>
+<p style="color:#ffe27a;font-style:italic">Urakoze kuba uri mu buzima bwanjye. ❤️</p>
+<button class="btn" onclick="burstHearts()">Kanda hano wumve urukundo 💛</button>
+<button class="btn" onclick="go('s06')">Fungura urugendo rwawe ✨</button>
+</div>
+</section>
 
-<div class="modal" id="readerModal" style="z-index:60"><div class="box" style="max-width:750px">
-<div class="readerTop"><button class="btn2" onclick="closeReader()">← Chapters</button>
-<div><button class="btn2" onclick="changeFont(-2)">A-</button> <button class="btn2" onclick="changeFont(2)">A+</button></div></div>
-<p class="sub" id="readerBook"></p><h2 id="readerTitle"></h2>
-<div class="readerText" id="readerText"></div>
-<button class="btn2" id="likeBtn" onclick="toggleLike()">🤍 Like</button>
-<h3 style="margin:28px 0 6px">💬 Comments</h3>
-<div id="commentList">Loading...</div>
-<textarea class="input" id="commentInput" rows="3" placeholder="Write comment..."></textarea>
-<button class="btn" onclick="postComment()">Post Comment 💬</button>
-<div class="readerNav"><button class="btn2" id="prevBtn" onclick="moveReader(-1)">← Previous</button><button class="btn" id="nextBtn" onclick="moveReader(1)">Next →</button></div>
-</div></div>
+<section class="screen" id="s06"><img class="bg" src="06.jpg">
+<div class="grid" style="top:42.5%;left:22%;width:56%;gap:12px 18px">
+<button class="choice" style="border-radius:50%;aspect-ratio:1" onclick="selectSymbol(this,'💎')">💎</button>
+<button class="choice" style="border-radius:50%;aspect-ratio:1" onclick="selectSymbol(this,'🌹')">🌹</button>
+<button class="choice" style="border-radius:50%;aspect-ratio:1" onclick="selectSymbol(this,'⭐')">⭐</button>
+<button class="choice" style="border-radius:50%;aspect-ratio:1" onclick="selectSymbol(this,'🌙')">🌙</button>
+<button class="choice" style="border-radius:50%;aspect-ratio:1" onclick="selectSymbol(this,'🎁')">🎁</button>
+<button class="choice" style="border-radius:50%;aspect-ratio:1" onclick="selectSymbol(this,'🦋')">🦋</button>
+</div>
+<button class="btn ghost" style="left:29%;width:42%;bottom:29.5%;height:5.5%" onclick="confirmSymbol()"></button>
+<div class="msg" id="symbolMsg" style="bottom:25.5%;font-size:14px"></div>
+</section>
 
-<input type="file" id="changeCoverInput" accept="image/*" style="display:none" onchange="uploadChangeCover(event)">
-<footer>W.Guard Books © 2026. Built for Rwandan writers and readers.</footer>
-<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
+<section class="screen" id="s07"><img class="bg" src="07.jpg">
+<button class="foodHit choice" data-name="Yogurt" style="left:16%;top:45.5%;width:16%;height:11%" onclick="pickFood('Yogurt')"></button>
+<button class="foodHit choice" data-name="Inyama" style="left:33%;top:45.5%;width:16%;height:11%" onclick="pickFood('Inyama')"></button>
+<button class="foodHit choice" data-name="Amata" style="left:50%;top:45.5%;width:16%;height:11%" onclick="pickFood('Amata')"></button>
+<button class="foodHit choice" data-name="Ifiriti" style="left:67%;top:45.5%;width:16%;height:11%" onclick="pickFood('Ifiriti')"></button>
+<button class="foodHit choice" data-name="Umuceri" style="left:16%;top:57%;width:16%;height:11%" onclick="pickFood('Umuceri')"></button>
+<button class="foodHit choice" data-name="Chapati" style="left:33%;top:57%;width:16%;height:11%" onclick="pickFood('Chapati')"></button>
+<button class="foodHit choice" data-name="Isombe" style="left:50%;top:57%;width:16%;height:11%" onclick="pickFood('Isombe')"></button>
+<button class="foodHit choice" data-name="Imbuto" style="left:67%;top:57%;width:16%;height:11%" onclick="pickFood('Imbuto')"></button>
+<button class="btn ghost" style="left:21%;top:64.6%;width:60.5%;height:4.2%" onclick="openIkindi()"></button>
+<button class="btn" style="left:30%;width:40%;top:89%;height:6%" onclick="continueFood()">Komeza ❤️</button>
+<div id="ikindiPopup" style="display:none"><div class="popupShade" style="background:transparent;backdrop-filter:none"></div>
+<div class="popupCard" style="left:9%;width:82%;top:70%;height:18%;padding:12px 16px">
+<h2 style="font-size:20px;margin-bottom:4px">Ikindi ❤️</h2>
+<div class="sub" id="ikindiList" style="margin-bottom:8px;font-size:13px">Hitamo ibiryo bitatu</div>
+<input class="input" id="ikindi" autocomplete="off" style="position:relative;left:0;width:100%;height:40px;background:rgba(255,248,230,.97);border:2px solid rgba(255,190,60,.9);border-radius:20px;color:#5a1600;font-size:16px;padding:8px 14px" placeholder="Andika ikindi...">
+<button class="btn" style="left:0;width:48%;height:40px;margin-top:10px;font-size:16px" onclick="ongeraho()">Ongeraho ❤️</button>
+<button class="btn" style="left:2%;width:48%;height:40px;margin-top:10px;font-size:16px;background:rgba(0,0,0,.65)" onclick="closeIkindi()">Funga</button>
+</div></div>
+</section>
+
+<section class="screen" id="s08"><img class="bg" src="08.jpg"><button class="btn ghost" style="left:28%;width:44%;bottom:24.5%;height:6%" onclick="go('s09')"></button></section>
+<section class="screen" id="s09"><img class="bg" src="09.jpg"><button class="btn ghost" style="left:31%;width:38%;bottom:18.5%;height:5.5%" onclick="go('s10')"></button></section>
+
+<section class="screen" id="s10"><img class="bg" src="10.jpg">
+<button class="choice" style="position:absolute;left:19.5%;top:46.8%;width:61%;height:6.2%;z-index:60" onclick="selectRelation('Abakunzi')"></button>
+<button class="choice" style="position:absolute;left:19.5%;top:56.3%;width:61%;height:6.2%;z-index:60" onclick="selectRelation('Inshuti')"></button>
+<button class="choice" style="position:absolute;left:19.5%;top:65.8%;width:61%;height:6.2%;z-index:60" onclick="selectRelation('Strangers')"></button>
+<div id="emezaPopup" style="display:none"><div class="popupShade"></div>
+<div class="popupCard" style="top:32%;height:34%">
+<h2 id="emezaTitle">Wahisemo ❤️</h2><div class="sub">Uremeje iki cyemezo?</div>
+<button class="btn" onclick="confirmRelation()">Emeza ❤️</button>
+<button class="btn" style="background:rgba(0,0,0,.65)" onclick="closeEmeza()">Hindura</button>
+</div></div>
+</section>
+
+<section class="screen" id="sInshuti"><img class="bg" src="01.jpg">
+<div class="popupShade"></div>
+<div class="popupCard writePopup" style="top:8%;height:84%;overflow-y:auto">
+<h2>Urakoze kumbwiza ukuri.</h2>
+<div class="sub" style="text-align:left;line-height:1.6">Sinahisha ko umutima wanjye wifuzaga ibirenze ubucuti, ariko icyo wahisemo ndacyubaha. Ubucuti bwawe bufite agaciro gakomeye kuri njye, kandi sinshaka ko buhinduka umutwaro kuri wowe.<br><br>Nifuza ko twakomeza kubwizanya ukuri, kubahana no gushyigikirana. Niba hari icyo wifuza ko mpindura kugira ngo wumve wishimiye ubucuti bwacu, wambwira nta bwoba.<br><br>Nizere ko wagize Noheli nziza, nshuti yanjye.</div>
+<textarea class="area popupArea" id="inshuti" maxlength="1000" style="height:20%" placeholder="Niba ubyifuza, mbwira…"></textarea>
+<button class="btn" onclick="sendFriendWhatsApp()">💚 Ohereza kuri WhatsApp</button>
+</div>
+</section>
+
+<section class="screen" id="sStrangers"><img class="bg" src="01.jpg">
+<div class="popupShade"></div>
+<div class="popupCard" style="top:20%;height:60%;overflow-y:auto">
+<h2>Ndabyubaha.</h2>
+<div class="sub" style="text-align:left;line-height:1.65;font-size:16px">Sinahisha ko bitoroshye kuri njye, ariko amahoro yawe ni ingenzi kurusha uko niyumva. Urakoze ku bihe byiza twasangiye, ku masomo nabikuyemo, no ku mutima mwiza wanyeretse.<br><br>Niba hari aho nakubabaje, mbabarira.<br><br>Nizere ko wagize Noheli nziza, kandi nkwifurije umwaka muhire wa 2027, n’ibyiza byose mu buzima bwawe.</div>
+</div>
+</section>
+
+<section class="screen" id="s11"><img class="bg" src="11.jpg">
+<svg id="goldCurve" viewBox="0 0 100 100" preserveAspectRatio="none">
+<defs><path id="heartPath" d="M50,94 C14,68 6,44 13,24 C19,6 41,5 50,21 C59,5 81,6 87,24 C94,44 86,68 50,94"/></defs>
+<use href="#heartPath" class="mask2"></use><use href="#heartPath" class="mask"></use>
+<text><textPath id="goldText" href="#heartPath" startOffset="0%"></textPath></text>
+</svg>
+<div id="bottomBox" class="poemBox"></div>
+<button class="btn" id="liveContinue" style="display:block;left:22%;width:56%;bottom:3.5%;height:7%;font-weight:bold;z-index:80" onclick="go('s12')">Komeza usome ↓</button>
+</section>
+
+<section class="screen" id="s12"><img class="bg" src="12.jpg"><button class="btn ghost" style="left:35%;width:30%;bottom:3%;height:7%" onclick="go('s13')"></button></section>
+<section class="screen" id="s13"><img class="bg" src="13.jpg"><button class="btn" style="left:25%;width:50%;bottom:2.5%;height:6%;font-weight:bold;z-index:80" onclick="go('sResp')">Komeza usome ↓</button></section>
+
+<section class="screen" id="sResp"><img class="bg" src="12.jpg">
+<div class="popupShade"></div>
+<div class="popupCard">
+<h2>Nawe se, umutima wawe<br>urakubwira iki? ❤️</h2>
+<textarea class="area popupArea" id="response12" maxlength="1000" placeholder="Andika igisubizo cyawe hano..."></textarea>
+<button class="btn" onclick="saveText('response12','s14')">Ohereza igisubizo</button>
+</div>
+</section>
+
+<section class="screen" id="s14"><img class="bg" src="14.jpg">
+<button class="btn ghost" style="left:19%;width:62%;top:46.5%;height:7%" onclick="document.getElementById('wish2027').focus()"></button>
+<textarea class="area" id="wish2027" maxlength="1000" placeholder="Andika hano..."></textarea>
+<button class="btn ghost" style="left:19.5%;width:61%;bottom:19.5%;height:5.5%" onclick="saveText('wish2027','s15')"></button>
+</section>
+
+<section class="screen" id="s15"><img class="bg" src="15.jpg">
+<textarea class="area" id="memory" maxlength="1000" oninput="countText(this,'countMemory')" style="left:18%;width:64%;top:57%;height:12%;background:transparent;border:0;color:#5a1600;font-size:16px;padding:8px 8px 8px 34px"></textarea>
+<div class="counter" id="countMemory" style="right:17%;top:67.5%;width:16%;background:transparent;color:#5a1600">0 / 1000</div>
+<button class="btn ghost" style="left:22%;width:56%;top:77.5%;height:9%" onclick="saveText('memory','s16')"></button>
+</section>
+
+<section class="screen" id="s16"><img class="bg" src="01.jpg">
+<div class="popupShade"></div>
+<div class="popupCard choicePopup">
+<h2>Before we continue...</h2>
+<div class="sub">Choose what you want to share first.</div>
+<div class="feelCards">
+<button class="feelCard" onclick="chooseFirst('hurt')"><span class="icon">💔</span><b>What Hurted You</b><span>Tell me what hurt your heart</span><div class="select">Start here</div></button>
+<button class="feelCard" onclick="chooseFirst('happy')"><span class="icon">😊</span><b>What Made You Happy</b><span>Tell me what made you smile</span><div class="select">Start here</div></button>
+</div>
+<div class="msg" id="feelMsg"></div>
+</div>
+</section>
+
+<section class="screen" id="s17"><img class="bg" src="01.jpg">
+<div class="popupShade"></div>
+<div class="popupCard writePopup">
+<h2>💔 What Hurted You?</h2><div class="sub">Tell me about it, rukundo rwanjye...</div>
+<textarea class="area popupArea" id="hurt" maxlength="1000" oninput="countText(this,'countHurt')" placeholder="Example: Hari igihe nigeze..."></textarea>
+<div class="popupCount" id="countHurt">0 / 1000</div>
+<button class="btn" onclick="finishFeeling('hurt')">Continue ❤️</button>
+</div>
+</section>
+
+<section class="screen" id="s18"><img class="bg" src="01.jpg">
+<div class="popupShade"></div>
+<div class="popupCard writePopup">
+<h2>😊 What Made You Happy?</h2><div class="sub">Tell me about it, rukundo rwanjye...</div>
+<textarea class="area popupArea" id="happy" maxlength="1000" oninput="countText(this,'countHappy')" placeholder="Tell me about it..."></textarea>
+<div class="popupCount" id="countHappy">0 / 1000</div>
+<button class="btn" onclick="finishFeeling('happy')">Continue ❤️</button>
+</div>
+</section>
+
+<section class="screen" id="s19"><img class="bg" src="01.jpg">
+<div class="popupShade"></div>
+<div class="popupCard finalPopup">
+<span class="icon">❤️</span>
+<h2>Urakoze kubwakakanya</h2>
+<div class="sub">Your answers are ready. Send them to me on WhatsApp.</div>
+<button class="btn" onclick="sendWhatsApp()">Send to WhatsApp 💬</button>
+<button class="btn" style="background:rgba(0,0,0,.65)" onclick="startAgain()">Start again</button>
+</div>
+</section>
+
+<audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+</div>
 
 <script>
-const SUPABASE_URL='https://twmewtaecjaixolebpiy.supabase.co';
-const SUPABASE_KEY='sb_publishable_0kv0dZTbrR7G1MkHHqQkSg_mVxXSyJV';
-let allBooks=[],allPlans=[],selectedPlan=null,currentTab='full',authMode='login';
-let editor={mode:'chapter',bookId:null,episodeId:null,chapterId:null};
-let currentBook=null,readerChapters=[],readerIndex=0,readerFont=18;
-let hasPremium=false,premiumUntil=null,myProfile=null,liked=false,likeCount=0;
-let session=JSON.parse(localStorage.getItem('wguard_session')||'null');
-function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function slug(t){return t.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-')+'-'+Date.now();}
-function isOwner(book){return session&&session.user&&book&&session.user.id===book.author_id;}
-function isLocked(ch,book){return ch.is_free===false&&!hasPremium&&!isOwner(book);}
-async function refreshSession(){
-  if(!session||!session.refresh_token)return false;
-  try{
-    const res=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
-    const data=await res.json();
-    if(!res.ok||!data.access_token)throw new Error('refresh failed');
-    session=data;localStorage.setItem('wguard_session',JSON.stringify(data));updateAuthBtn();return true;
-  }catch(e){session=null;localStorage.removeItem('wguard_session');updateAuthBtn();return false;}
+let loaderDone=false,loaderTime=false;
+function hideLoader(){if(loaderDone&&loaderTime)document.getElementById('loader').classList.add('hide');}
+const firstImg=new Image();
+firstImg.onload=firstImg.onerror=()=>{loaderDone=true;hideLoader();};
+firstImg.src='02.jpg';
+setTimeout(()=>{loaderTime=true;hideLoader();},2500);
+setTimeout(()=>document.getElementById('loader').classList.add('hide'),8000);
+
+let answers={name:'',foods:[],relation:'',inshuti:'',response12:'',wish2027:'',memory:'',hurt:'',happy:''};
+let currentScreen='s02',historyStack=[],foods=[];
+const SB_URL='https://elchzstxvcpzxitdsvxe.supabase.co';
+const SB_KEY='sb_publishable__XJsmlb3wR5LrH4BdC5WQw_ByW8ZABv';
+let dbNames=null,dbWhatsapp='';
+
+async function loadConfig(){
+ try{
+  const r=await fetch(SB_URL+'/rest/v1/config?id=eq.1&select=*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+  const d=await r.json();
+  if(d[0]){dbNames=d[0].allowed_names.split(',').map(s=>s.trim().toLowerCase());dbWhatsapp=d[0].whatsapp||'';}
+ }catch(e){}
 }
-async function ensureFreshSession(){if(session&&session.expires_at&&session.expires_at*1000<Date.now()+60000)await refreshSession();}
-async function api(path,retry=true){
-  await ensureFreshSession();
-  const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+(session?session.access_token:SUPABASE_KEY)}});
-  const data=await res.json();
-  if(!res.ok){
-    if(retry&&session&&(res.status===401||String(data.message||'').includes('JWT'))){if(await refreshSession())return api(path,false);}
-    throw new Error(data.message||data.hint||'API error '+res.status);
+loadConfig();
+
+async function saveToDb(){
+ collectInputs();
+ try{await fetch(SB_URL+'/rest/v1/answers',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:answers.name,foods:answers.foods.join(', '),relation:answers.relation,response12:answers.response12,wish2027:answers.wish2027,memory:answers.memory,hurt:answers.hurt,happy:answers.happy,inshuti:answers.inshuti})});}catch(e){}
+}
+
+const progressOrder={s02:8,sApology:14,s04:20,sNY1:14,sNY2:22,sNYDone:28,s06:30,s07:40,s08:48,s09:54,s10:60,sInshuti:100,sStrangers:100,s11:68,s12:74,s13:78,sResp:82,s14:86,s15:90,s16:93,s17:96,s18:98,s19:100};
+function saveState(){answers.foods=[...foods];localStorage.setItem('mamy_state_v2',JSON.stringify({answers:answers,screen:currentScreen,history:historyStack}));}
+function collectInputs(){['inshuti','response12','wish2027','memory','hurt','happy'].forEach(id=>{const el=document.getElementById(id);if(el)answers[id]=el.value.trim();});}
+function go(id,remember=true){
+ if(remember&&currentScreen!==id)historyStack.push(currentScreen);
+ currentScreen=id;
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.getElementById('progressBar').style.width=(progressOrder[id]||10)+'%';
+ document.getElementById('topBar').classList.toggle('hide',id==='s02');
+ document.getElementById('backBtn').style.display=historyStack.length?'block':'none';
+ collectInputs();saveState();
+ if(id==='s11')startLiveMessages();
+ if(id==='sNYDone'){startFireworks();burstHearts();}
+}
+function goBack(){if(!historyStack.length)return;const prev=historyStack.pop();go(prev,false);}
+function startAgain(){localStorage.removeItem('mamy_state_v2');location.reload();}
+document.querySelectorAll('textarea,input').forEach(el=>{el.addEventListener('input',()=>{collectInputs();saveState();});});
+
+const message12Obj={title:'Ndagukunda cyane.',paragraphs:['Njya nshaka impamvu ituma numva ntewe ishema no kukwita umukunzi wanjye, nkabura amagambo ayisobanura.','Mbere yo kukubwira uko niyumva, nagerageje kenshi kwiyumvisha ko turi inshuti gusa.','Ariko nasanze uko umutima wanjye ukwakira bitandukanye n’uko wakira undi mukobwa wese mfata nk’inshuti.','Nagerageje kukwiyibagiza, nyamara igihe cyose natekerezaga ku mubano wihariye, izina ryawe ni ryo ryazaga imbere.','Sinzi igihe byatangiriye. Icyo nzi ni uko naje gusanga ntagishoboye kwirengagiza ko uri uw’ingenzi mu buzima bwanjye.','Hari byinshi bindi mbitse ku mutima, ariko byose byanyeretse ikintu kimwe: ndagukunda.','Nawe se, umutima wawe urakubwira iki?']};
+const message12=message12Obj.title+' '+message12Obj.paragraphs.join(' ');
+const message13={title:'Umunsi wa mbere',paragraphs:['Iyaba nibukaga neza wa munsi wa mbere, isaha ya mbere, akanya twahuye bwa mbere.','Sinzi niba hari ku zuba cyangwa mu mvura, wacitse bucece ntabizi.','Sinabonaga ibyari imbere yanjye, sinamenye ko igiti cyanjye cyatangiye gushibuka, n’ubwo cyari gutinda kurabya indabo.','Iyaba nashoboraga kuwibuka, uwo munsi udasanzwe! Narawuretse uragenda, nk’ikime cyumuka mu gitondo.','Wasaga n’aho ari uworoheje, nyamara wari ukomeye.','Iyaba nongeraga kumva ikiganza cyawe mu cyanjye bwa mbere.','Iyo umuntu aza kubimenya!']};
+
+function playPoem(boxId,msg,speed,onDone){
+ const box=document.getElementById(boxId);box.innerHTML='';
+ const h=document.createElement('h2');box.appendChild(h);let pi=-1;
+ function playParagraph(){
+  pi++;if(pi>=msg.paragraphs.length){onDone();return;}
+  const p=document.createElement('p');box.appendChild(p);
+  const ws=msg.paragraphs[pi].split(' ');let i=0;
+  const t=setInterval(()=>{p.textContent+=(i?' ':'')+ws[i];i++;box.scrollTop=box.scrollHeight;if(i>=ws.length){clearInterval(t);setTimeout(playParagraph,550);}},speed);
+ }
+ const tw=msg.title.split(' ');let ti=0;
+ const tt=setInterval(()=>{h.textContent+=(ti?' ':'')+tw[ti];ti++;if(ti>=tw.length){clearInterval(tt);setTimeout(playParagraph,400);}},speed+40);
+}
+let liveStarted=false,goldDone=false,bottomDone=false;
+function checkLiveDone(){if(goldDone&&bottomDone)document.getElementById('liveContinue').style.display='block';}
+function startLiveMessages(){
+ if(liveStarted)return;liveStarted=true;
+ const gold=document.getElementById('goldText');const words=message12.split(' ');let wi=0,shown=[];
+ const gt=setInterval(()=>{shown.push(words[wi]);wi++;let text=shown.join(' ');if(text.length>92)text=text.slice(text.length-92);gold.textContent=text;if(wi>=words.length){clearInterval(gt);goldDone=true;checkLiveDone();}},230);
+ playPoem('bottomBox',message13,290,()=>{bottomDone=true;checkLiveDone();});
+}
+
+function nameWords(v){return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean);}
+function validName(v){
+ const allowed=dbNames||['uwase','manziwase','manzi','clarisse','clarise','clarrisse','clrarisse','mamy','mammy','mamie'];
+ const words=nameWords(v);
+ return words.length>0 && words.every(w=>allowed.includes(w)||w.includes('uwase')||w.includes('manzi')||w.includes('mamy'));
+}
+function checkName(inputId,msgId,next){
+ const v=document.getElementById(inputId).value.trim();
+ if(!v){document.getElementById(msgId).textContent='Type your name here first ❤️';return;}
+ if(validName(v)){
+  answers.name=v;saveState();
+  if(next==='sNYDone')document.getElementById('nyGreetingName').textContent=v+' wanjye ❤️';
+  go(next);
+ }
+ else document.getElementById(msgId).textContent='Hmm... that name is not for this heart 💔 Try again';
+}
+
+let timer;
+function startNY(){
+ go('sNY1');const target=new Date('2027-01-01T00:00:00');clearInterval(timer);
+ function tick(){
+  let d=target-new Date();if(d<=0){clearInterval(timer);go('sNY2');return;}
+  let days=Math.floor(d/86400000),hrs=Math.floor(d/3600000)%24,min=Math.floor(d/60000)%60,sec=Math.floor(d/1000)%60;
+  const pad=n=>String(n).padStart(2,'0');
+  document.getElementById('count').innerHTML=`<div>${pad(days)}</div><div>${pad(hrs)}</div><div>${pad(min)}</div><div>${pad(sec)}</div>`;
+ }
+ tick();timer=setInterval(tick,1000);
+}
+
+function burstHearts(){
+ const screen=document.getElementById('sNYDone');
+ for(let i=0;i<20;i++){
+  let h=document.createElement('div');h.className='floatHeart';
+  h.textContent=['❤️','💛','✨','🌹'][i%4];
+  h.style.left=(12+Math.random()*74)+'%';h.style.bottom='16%';
+  h.style.animationDelay=(Math.random()*.6)+'s';
+  screen.appendChild(h);setTimeout(()=>h.remove(),4300);
+ }
+}
+let fwTimer;
+function startFireworks(){
+ const cv=document.getElementById('fireworks'),ctx=cv.getContext('2d');
+ cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
+ clearInterval(fwTimer);
+ fwTimer=setInterval(()=>{
+  if(currentScreen!=='sNYDone'){clearInterval(fwTimer);return;}
+  const cx=Math.random()*cv.width,cy=Math.random()*cv.height*.55;
+  for(let i=0;i<30;i++){
+   const a=Math.random()*Math.PI*2,d=Math.random()*75;
+   ctx.fillStyle=['gold','#ffe27a','#ff6b9d','white'][i%4];
+   ctx.beginPath();ctx.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,2.2,0,7);ctx.fill();
   }
-  return data;
+  setTimeout(()=>ctx.clearRect(0,0,cv.width,cv.height),650);
+ },800);
 }
-async function writeApi(path,method,body){
-  await ensureFreshSession();
-  const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,{method:method,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'return=representation'},body:body?JSON.stringify(body):undefined});
-  const data=await res.json().catch(()=>[]);
-  if(!res.ok)throw new Error(data.message||data.hint||'Error '+res.status);
-  return data;
+
+let chances=2,selectedSymbol='';
+function selectSymbol(el,s){selectedSymbol=s;document.querySelectorAll('#s06 .choice').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');document.getElementById('symbolMsg').textContent='You chose '+s;}
+function confirmSymbol(){
+ if(!selectedSymbol){document.getElementById('symbolMsg').textContent='Hitamo ikimenyetso mbere ❤️';return;}
+ if(selectedSymbol==='💎'){document.getElementById('symbolMsg').textContent='Ni cyo! 💎';setTimeout(()=>go('s07'),700);}
+ else{chances--;document.querySelectorAll('#s06 .choice').forEach(b=>{if(b.textContent===selectedSymbol){b.disabled=true;b.style.opacity=.3;b.classList.remove('selected');}});selectedSymbol='';document.getElementById('symbolMsg').textContent=chances===1?'Si cyo 💔 Hasigaye amahirwe 1':'Locked 🔒 Nta mahirwe asigaye';}
 }
-async function loadNotificationsCount(){
-  const el=document.getElementById('bellCount');if(!el)return;
-  if(!session){el.style.display='none';return;}
-  try{
-    const d=await api('notifications?select=id&user_id=eq.'+session.user.id+'&is_read=eq.false');
-    el.textContent=d.length;el.style.display=d.length?'flex':'none';
-  }catch(e){el.style.display='none';}
+
+function openIkindi(){refreshFoods();document.getElementById('ikindiPopup').style.display='block';document.getElementById('ikindi').focus();}
+function closeIkindi(){document.getElementById('ikindiPopup').style.display='none';}
+function pickFood(name){
+ let i=foods.indexOf(name);
+ if(i>=0)foods.splice(i,1);
+ else{if(foods.filter(f=>!f.startsWith('Ikindi:')).length>=3){openIkindi();document.getElementById('ikindiList').textContent='Hitamo bitatu gusa ❤️';return;}foods.push(name);}
+ refreshFoods();saveState();
 }
-async function openNotifications(){
-  if(!session){alert('Login first');openAuth();return;}
-  document.getElementById('notifModal').style.display='block';
-  const box=document.getElementById('notifList');box.innerHTML='Loading...';
-  try{
-    const d=await api('notifications?select=*&user_id=eq.'+session.user.id+'&order=created_at.desc&limit=30');
-    box.innerHTML=d.length?d.map(n=>`<div class="notif ${n.is_read?'':'unread'}" onclick="openNotif('${n.id}','${n.book_id||''}')"><b>${esc(n.title)}</b><br>${esc(n.body||'')}<br><small style="color:#888">${new Date(n.created_at).toLocaleString()}</small></div>`).join(''):'<p class="sub">No notifications yet. Follow an author, free subscription 🔔</p>';
-  }catch(e){box.innerHTML='Error: '+esc(e.message);}
+function refreshFoods(){
+ document.querySelectorAll('#s07 .choice').forEach(b=>{let old=b.querySelector('.badge');if(old)old.remove();let i=foods.indexOf(b.dataset.name);if(i>=0)b.innerHTML='<span class="badge">'+(i+1)+'</span>';else b.innerHTML='';});
+ document.getElementById('ikindiList').textContent=foods.length?foods.join(' → '):'Hitamo ibiryo bitatu';
 }
-async function openNotif(id,bookId){
-  try{await writeApi('notifications?id=eq.'+id,'PATCH',{is_read:true});}catch(e){}
-  loadNotificationsCount();
-  document.getElementById('notifModal').style.display='none';
-  if(bookId&&allBooks.some(b=>b.id===bookId))openBook(bookId);
+function ongeraho(){
+ let v=document.getElementById('ikindi').value.trim();
+ if(!v){document.getElementById('ikindiList').textContent='Andika ikindi mbere ❤️';return;}
+ foods.push('Ikindi: '+v);document.getElementById('ikindi').value='';refreshFoods();saveState();closeIkindi();
 }
-async function loadLikesAndComments(){
-  const ch=readerChapters[readerIndex];if(!ch)return;
-  try{
-    const likes=await api('chapter_likes?select=user_id&chapter_id=eq.'+ch.id);
-    likeCount=likes.length;liked=!!(session&&likes.some(x=>x.user_id===session.user.id));
-    document.getElementById('likeBtn').textContent=(liked?'❤️ Liked':'🤍 Like')+' • '+likeCount;
-  }catch(e){}
-  const box=document.getElementById('commentList');box.innerHTML='Loading...';
-  try{
-    const comments=await api('comments?select=*&chapter_id=eq.'+ch.id+'&order=created_at.asc');
-    let names={};
-    if(comments.length){
-      const ids=[...new Set(comments.map(c=>c.user_id))];
-      const profiles=await api('profiles?select=id,display_name&id=in.('+ids.join(',')+')').catch(()=>[]);
-      profiles.forEach(p=>names[p.id]=p.display_name);
-    }
-    box.innerHTML=comments.length?comments.map(c=>`<div class="comment"><b>${esc(names[c.user_id]||'Reader')}</b> <small>${new Date(c.created_at).toLocaleDateString()}</small><br>${esc(c.body)}${session&&session.user.id===c.user_id?` <a href="#" style="color:red" onclick="deleteComment(event,'${c.id}')">Delete</a>`:''}</div>`).join(''):'<p class="sub">No comments yet. Be first 💬</p>';
-  }catch(e){box.innerHTML='Error: '+esc(e.message);}
+function continueFood(){
+ if(foods.length<3){openIkindi();document.getElementById('ikindiList').textContent='Hitamo ibiryo bitatu mbere ❤️';return;}
+ answers.foods=[...foods];saveState();go('s08');
 }
-async function toggleLike(){
-  if(!session){alert('Login first to like');return;}
-  const ch=readerChapters[readerIndex];
-  try{
-    if(liked)await writeApi('chapter_likes?user_id=eq.'+session.user.id+'&chapter_id=eq.'+ch.id,'DELETE');
-    else await writeApi('chapter_likes','POST',{user_id:session.user.id,chapter_id:ch.id});
-    loadLikesAndComments();
-  }catch(e){alert('Error: '+e.message);}
+
+let selectedRelation='';
+function selectRelation(r){
+ const locked=localStorage.getItem('mamy_relation_locked');
+ if(locked&&locked!==r){alert('⚠️ Wahisemo: '+locked+'\nIki cyemezo ntigihinduka. Ntushobora guhitamo ikindi.');return;}
+ selectedRelation=r;document.getElementById('emezaTitle').textContent='Wahisemo: '+r+' ❤️';document.getElementById('emezaPopup').style.display='block';
 }
-async function postComment(){
-  if(!session){alert('Login first to comment');return;}
-  const body=document.getElementById('commentInput').value.trim();
-  if(!body)return;
-  try{
-    await ensureProfile();
-    await writeApi('comments','POST',{user_id:session.user.id,chapter_id:readerChapters[readerIndex].id,body:body});
-    document.getElementById('commentInput').value='';
-    loadLikesAndComments();
-  }catch(e){alert('Error: '+e.message);}
+function closeEmeza(){document.getElementById('emezaPopup').style.display='none';}
+function confirmRelation(){
+ const locked=localStorage.getItem('mamy_relation_locked');
+ if(locked&&locked!==selectedRelation){alert('⚠️ Wahisemo: '+locked+'\nIki cyemezo ntigihinduka.');closeEmeza();return;}
+ localStorage.setItem('mamy_relation_locked',selectedRelation);answers.relation=selectedRelation;saveState();closeEmeza();
+ if(selectedRelation==='Abakunzi')go('s11');else if(selectedRelation==='Inshuti')go('sInshuti');else go('sStrangers');
 }
-async function deleteComment(e,id){
-  e.preventDefault();
-  if(!confirm('Delete comment?'))return;
-  try{await writeApi('comments?id=eq.'+id,'DELETE');loadLikesAndComments();}catch(err){alert('Error: '+err.message);}
+function sendFriendWhatsApp(){
+ saveToDb();collectInputs();saveState();
+ let text='💎 Inshuti\nName: '+answers.name+'\nIbyo nkunda: '+answers.foods.join(', ')+'\n'+answers.inshuti;
+ window.open('https://wa.me/'+dbWhatsapp+'?text='+encodeURIComponent(text),'_blank');
 }
-async function loadPremium(){
-  hasPremium=false;premiumUntil=null;
-  if(session){try{
-    const data=await api('subscriptions?select=*&user_id=eq.'+session.user.id+'&status=eq.active&ends_at=gt.'+new Date().toISOString()+'&order=ends_at.desc&limit=1');
-    if(data.length){hasPremium=true;premiumUntil=data[0].ends_at;}
-  }catch(e){}}
-  const sub=document.getElementById('planSub');
-  if(sub)sub.textContent=hasPremium?'👑 Premium active until '+new Date(premiumUntil).toLocaleDateString():'Unlock every Premium chapter.';
+function saveText(id,next){answers[id]=document.getElementById(id).value.trim();saveState();go(next);}
+let feelDone=[];
+function chooseFirst(kind){feelDone=[];go(kind==='hurt'?'s17':'s18');}
+function countText(el,id){document.getElementById(id).textContent=el.value.length+' / 1000';}
+function finishFeeling(id){
+ answers[id]=document.getElementById(id).value.trim();saveState();
+ if(!feelDone.includes(id))feelDone.push(id);
+ if(feelDone.length<2){const other=id==='hurt'?'happy':'hurt';go(other==='hurt'?'s17':'s18');}else go('s19');
 }
-async function uploadCover(file){
-  await ensureFreshSession();if(!file)return null;
-  const ext=(file.name.split('.').pop()||'jpg').toLowerCase();
-  const path=session.user.id+'/'+Date.now()+'.'+ext;
-  const res=await fetch(SUPABASE_URL+'/storage/v1/object/covers/'+path,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':file.type||'image/jpeg'},body:file});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(data.message||data.error||'Cover upload failed '+res.status);
-  return SUPABASE_URL+'/storage/v1/object/public/covers/'+path;
+function sendWhatsApp(){
+ saveToDb();collectInputs();saveState();
+ let text='For the person I care for the most ❤️\nName: '+answers.name+'\nFoods: '+answers.foods.join(', ')+'\nRelation: '+answers.relation+'\nNawe se, umutima wawe urakubwira iki? '+answers.response12+'\n2027 wishes: '+answers.wish2027+'\nMemory: '+answers.memory+'\nWhat hurt me: '+answers.hurt+'\nWhat made me happy: '+answers.happy;
+ window.open('https://wa.me/'+dbWhatsapp+'?text='+encodeURIComponent(text),'_blank');
 }
-function previewCover(e){const f=e.target.files[0],img=document.getElementById('coverPreview');if(f){img.src=URL.createObjectURL(f);img.style.display='block';}}
-function pickChangeCover(){document.getElementById('changeCoverInput').click();}
-async function uploadChangeCover(e){
-  const file=e.target.files[0];if(!file||!currentBook)return;
-  try{
-    await ensureFreshSession();alert('Uploading cover...');
-    const url=await uploadCover(file);
-    const data=await writeApi('books?id=eq.'+currentBook.id,'PATCH',{cover_url:url});
-    if(!data.length)throw new Error('Cover not saved: no permission');
-    currentBook.cover_url=url;
-    const found=allBooks.find(b=>b.id===currentBook.id);if(found)found.cover_url=url;
-    renderBooks();alert('Cover updated 📸🎉');openBook(currentBook.id);
-  }catch(err){alert('Error: '+err.message);}
-  e.target.value='';
-}
-async function loadBooks(){
-  try{
-    allBooks=await api('books?select=*,chapters(count),episodes(count)&status=eq.published&chapters.status=eq.published&episodes.status=eq.published&order=created_at.desc');
-    renderBooks();
-  }catch(e){document.getElementById('bookGrid').innerHTML='Error loading books: '+esc(e.message);}
-}
-function setTab(tab){
-  currentTab=tab;
-  document.getElementById('tabFull').classList.toggle('active',tab==='full');
-  document.getElementById('tabSeries').classList.toggle('active',tab==='series');
-  renderBooks();
-}
-function renderBooks(){
-  const q=document.getElementById('search').value.toLowerCase();
-  const books=allBooks.filter(b=>(b.book_type||'full')===currentTab&&((b.title||'').toLowerCase().includes(q)||(b.author_name||'').toLowerCase().includes(q)));
-  const grid=document.getElementById('bookGrid');
-  if(!books.length){grid.innerHTML=currentTab==='series'?'No series yet. Publish the first Series 🎬':'No books found.';return;}
-  grid.innerHTML=books.map(book=>`
-    <div class="card" onclick="openBook('${book.id}')">
-      <div class="cover ${book.cover_url?'hasImg':''}">${book.cover_url?`<img src="${esc(book.cover_url)}" alt="${esc(book.title)}">`:esc(book.title)}</div>
-      <div class="info">
-        <span class="badge">${book.book_type==='series'?'🎬 SERIES':(book.is_premium?'👑 PREMIUM':'FREE')}</span>
-        <h3>${esc(book.title)}</h3>
-        <div class="meta"><span onclick="event.stopPropagation();location.href='author.html?id=${book.author_id}'" style="color:#f5c542;cursor:pointer">${esc(book.author_name||'W.Guard Writer')}</span><br>${book.book_type==='series'?(book.episodes?.[0]?.count||0)+' episodes • ':''}${book.chapters?.[0]?.count||0} chapters • ${esc(book.language||'rw')}</div>
-      </div>
-    </div>`).join('');
-}
-document.getElementById('search').addEventListener('input',renderBooks);
-function chapterRow(ch,book,idx){
-  const locked=isLocked(ch,book);
-  const ownerBtns=isOwner(book)?`<button class="btn2" style="padding:8px 16px;font-size:20px" onclick="event.stopPropagation();chapterMenu(${idx})">⋮</button>`:'';
-  return `<div class="chapterItem ${locked?'locked':''}" onclick="openReader(${idx})"><span>Chapter ${ch.chapter_number}: ${esc(ch.title)}${ch.is_free===false?' 👑':''}</span>${ownerBtns}<span>${locked?'🔒':'▶'}</span></div>`;
-}
-function chapterMenu(idx){
-  const ch=readerChapters[idx];
-  const choice=prompt('Chapter '+ch.chapter_number+': '+ch.title+'\n\n1 = ✏️ Edit\n2 = 🗑️ Delete\n\nType 1 or 2');
-  if(choice==='1')editChapter(idx);
-  else if(choice==='2')deleteChapter(idx);
-}
-async function openBook(id){
-  const book=allBooks.find(b=>b.id===id);currentBook=book;
-  const modal=document.getElementById('modal'),content=document.getElementById('modalContent');
-  modal.style.display='block';
-  content.innerHTML=`<h2>${esc(book.title)}</h2><p class="sub">Loading...</p>`;
-  try{
-    await loadPremium();
-    const chapters=await api('chapters?select=*&book_id=eq.'+id+'&status=eq.published&order=chapter_number.asc');
-    let html=book.cover_url?`<img class="bookCover" src="${esc(book.cover_url)}">`:'';
-    html+=`<h2>${esc(book.title)}</h2><p class="sub">By <span onclick="location.href='author.html?id=${book.author_id}'" style="color:#f5c542;cursor:pointer">${esc(book.author_name||'W.Guard Writer')}</span></p><p style="line-height:1.7">${esc(book.description||'')}</p>`;
-    if(session)html+=`<br><button class="btn2" onclick="saveBook('${book.id}')">🔖 Save to Library</button> `;
-    if(isOwner(book)){
-      html+=`<br><button class="btn2" onclick="pickChangeCover()">Change Cover 📸</button> `;
-      html+=book.book_type==='series'?`<button class="btn" onclick="addEpisode('${book.id}')">New Episode +</button>`:`<button class="btn" onclick="addChapter('${book.id}',null)">New Chapter +</button>`;
-    }
-    readerChapters=[];
-    if(book.book_type==='series'){
-      const episodes=await api('episodes?select=*&book_id=eq.'+id+'&status=eq.published&order=episode_number.asc');
-      if(!episodes.length)html+='<div class="chapter">No episodes yet.</div>';
-      episodes.forEach(ep=>{
-        html+=`<h3 class="episode">🎬 Episode ${ep.episode_number}: ${esc(ep.title)}</h3>`;
-        if(isOwner(book))html+=`<button class="btn2" onclick="addChapter('${book.id}','${ep.id}')">New Chapter in this Episode +</button>`;
-        const epsChapters=chapters.filter(ch=>ch.episode_id===ep.id);
-        if(!epsChapters.length)html+='<div class="chapter">No chapters in this episode yet.</div>';
-        epsChapters.forEach(ch=>{const idx=readerChapters.length;readerChapters.push({...ch,episode_number:ep.episode_number,episode_title:ep.title});html+=chapterRow(ch,book,idx);});
-      });
-    }else{
-      if(!chapters.length)html+='<div class="chapter">No free chapters yet.</div>';
-      chapters.forEach(ch=>{const idx=readerChapters.length;readerChapters.push(ch);html+=chapterRow(ch,book,idx);});
-    }
-    content.innerHTML=html;
-  }catch(e){content.innerHTML+='<p>Error: '+esc(e.message)+'</p>';}
-}
-async function saveBook(bookId){
-  try{
-    const r=await fetch(SUPABASE_URL+'/rest/v1/saved_books?on_conflict=user_id,book_id',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates,return=representation'},body:JSON.stringify({user_id:session.user.id,book_id:bookId})});
-    const d=await r.json().catch(()=>[]);
-    if(!r.ok)throw new Error(d.message||r.status);
-    alert(d.length?'Saved to My Library 🔖':'Already in your Library 🔖');
-  }catch(e){alert('Error: '+e.message);}
-}
-function openReader(idx){
-  const ch=readerChapters[idx];
-  if(ch&&isLocked(ch,currentBook)){
-    if(confirm('🔒 Premium chapter. Go to Premium plans?')){closeModal();document.getElementById('plans').scrollIntoView();}
-    return;
-  }
-  readerIndex=idx;document.getElementById('readerModal').style.display='block';renderReader();
-}
-function renderReader(){
-  const ch=readerChapters[readerIndex];if(!ch)return;
-  document.getElementById('readerBook').textContent=currentBook.title+(ch.episode_number?' • Episode '+ch.episode_number+': '+ch.episode_title:'');
-  document.getElementById('readerTitle').textContent='Chapter '+ch.chapter_number+': '+ch.title;
-  const t=document.getElementById('readerText');t.textContent=ch.content||'';t.style.fontSize=readerFont+'px';
-  document.getElementById('prevBtn').disabled=readerIndex===0;
-  document.getElementById('nextBtn').disabled=readerIndex===readerChapters.length-1;
-  document.getElementById('readerModal').scrollTop=0;
-  loadLikesAndComments();
-}
-function moveReader(step){
-  const next=readerIndex+step;
-  if(next<0||next>=readerChapters.length)return;
-  if(isLocked(readerChapters[next],currentBook)){openReader(next);return;}
-  readerIndex=next;renderReader();
-}
-function changeFont(step){readerFont=Math.min(30,Math.max(14,readerFont+step));renderReader();}
-function closeReader(){document.getElementById('readerModal').style.display='none';}
-function openEditor(mode,bookId,episodeId){
-  editor={mode:mode,bookId:bookId,episodeId:episodeId||null,chapterId:null};
-  const book=allBooks.find(b=>b.id===bookId);
-  document.getElementById('editorHeading').textContent=mode==='episode'?'🎬 Create a new episode':'✍️ Create Chapter';
-  document.getElementById('editorSub').textContent=book?book.title:'';
-  document.getElementById('eEpisodeTitle').style.display=mode==='episode'?'block':'none';
-  document.getElementById('eEpisodeTitle').value='';document.getElementById('eTitle').value='';
-  document.getElementById('eContent').value='';document.getElementById('eNote').value='';
-  document.getElementById('ePremium').checked=false;document.getElementById('wordCount').textContent='0';
-  document.getElementById('editorMsg').textContent='';
-  document.getElementById('editorModal').style.display='block';
-}
-function addChapter(bookId,episodeId){openEditor('chapter',bookId,episodeId);}
-function addEpisode(bookId){openEditor('episode',bookId,null);}
-function editChapter(idx){
-  const ch=readerChapters[idx];if(!ch)return;
-  editor={mode:'edit',bookId:currentBook.id,episodeId:ch.episode_id||null,chapterId:ch.id};
-  document.getElementById('editorHeading').textContent='✏️ Edit Chapter '+ch.chapter_number;
-  document.getElementById('editorSub').textContent=currentBook.title;
-  document.getElementById('eEpisodeTitle').style.display='none';
-  document.getElementById('eTitle').value=ch.title||'';
-  document.getElementById('eContent').value=ch.content||'';
-  document.getElementById('eNote').value='';
-  document.getElementById('ePremium').checked=ch.is_free===false;
-  document.getElementById('wordCount').textContent=(ch.content||'').trim()?(ch.content||'').trim().split(/\s+/).length:0;
-  document.getElementById('editorMsg').textContent='';
-  document.getElementById('editorModal').style.display='block';
-}
-async function deleteChapter(idx){
-  const ch=readerChapters[idx];if(!ch)return;
-  if(!confirm('Delete Chapter '+ch.chapter_number+': '+ch.title+'?\nThis cannot be undone.'))return;
-  try{
-    const data=await writeApi('chapters?id=eq.'+ch.id,'DELETE');
-    if(!data.length)throw new Error('No permission to delete');
-    alert('Chapter deleted 🗑️');
-    loadBooks();openBook(currentBook.id);
-  }catch(e){alert('Error: '+e.message);}
-}
-document.getElementById('eContent').addEventListener('input',e=>{
-  document.getElementById('wordCount').textContent=e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0;
-});
-async function saveEditor(isDraft){
-  const msg=document.getElementById('editorMsg');
-  const title=document.getElementById('eTitle').value.trim();
-  const text=document.getElementById('eContent').value.trim();
-  const note=document.getElementById('eNote').value.trim();
-  const epTitle=document.getElementById('eEpisodeTitle').value.trim();
-  const isPremium=document.getElementById('ePremium').checked;
-  if(editor.mode==='episode'&&!epTitle){msg.textContent='Fill Episode title';return;}
-  if(!title||!text){msg.textContent='Fill Chapter title and content';return;}
-  msg.textContent=isDraft?'Saving draft...':'Publishing...';
-  try{
-    await ensureFreshSession();
-    const status=isDraft?'draft':'published';
-    const fullText=note?text+'\n\n— Author note: '+note:text;
-    if(editor.mode==='edit'){
-      const data=await writeApi('chapters?id=eq.'+editor.chapterId,'PATCH',{title:title,content:fullText,word_count:text.split(/\s+/).length,status:status,is_free:!isPremium});
-      if(!data.length)throw new Error('No permission to edit');
-      document.getElementById('editorModal').style.display='none';
-      alert(isDraft?'Draft saved 💾':'Chapter updated ✏️🎉');
-      loadBooks();openBook(editor.bookId);return;
-    }
-    let episodeId=editor.episodeId;
-    if(editor.mode==='episode'){
-      const existing=await api('episodes?select=episode_number&book_id=eq.'+editor.bookId+'&order=episode_number.desc&limit=1');
-      const epNum=existing.length?existing[0].episode_number+1:1;
-      const ep=await insertRow('episodes',{book_id:editor.bookId,episode_number:epNum,title:epTitle,slug:slug(epTitle),content:'',status:status});
-      episodeId=ep.id;
-    }
-    const existingCh=await api('chapters?select=chapter_number&book_id=eq.'+editor.bookId+(episodeId?'&episode_id=eq.'+episodeId:'')+'&order=chapter_number.desc&limit=1');
-    const num=existingCh.length?existingCh[0].chapter_number+1:1;
-    await insertRow('chapters',{book_id:editor.bookId,episode_id:episodeId,chapter_number:num,title:title,content:fullText,word_count:text.split(/\s+/).length,status:status,is_free:!isPremium});
-    document.getElementById('editorModal').style.display='none';
-    alert(isDraft?'Draft saved 💾':'Published 🎉');
-    loadBooks();openBook(editor.bookId);
-  }catch(e){msg.textContent='Error: '+e.message;}
-}
-function closeModal(){document.getElementById('modal').style.display='none';}
-async function loadContest(){
-  try{
-    const data=await api('contests?select=*&status=eq.active&limit=1');
-    if(!data.length){document.getElementById('contestBox').innerHTML='No active contest.';return;}
-    const c=data[0];
-    document.getElementById('contestBox').innerHTML=`<h2>🏆 ${esc(c.title)}</h2><p>${esc(c.description||'')}</p><div class="prize">${Number(c.prize_pool_rwf||0).toLocaleString()} RWF</div><p><b>Ends:</b> ${new Date(c.ends_at).toLocaleDateString()}</p>`;
-  }catch(e){document.getElementById('contestBox').innerHTML='Contest error: '+esc(e.message);}
-}
-async function loadPlans(){
-  try{
-    allPlans=await api('plans?select=*&is_active=eq.true&order=price_rwf.asc');
-    document.getElementById('planGrid').innerHTML=allPlans.map((p,i)=>`
-      <div class="plan ${i===allPlans.length-1?'popular':''}">
-        <h3>${esc(p.name)}</h3><div class="price">${Number(p.price_rwf).toLocaleString()} RWF</div>
-        <p class="meta">${p.duration_days} days of Premium</p><br>
-        <button class="btn" onclick="choosePlan('${p.id}')">Choose Plan</button>
-      </div>`).join('');
-  }catch(e){document.getElementById('planGrid').innerHTML='Plans error: '+esc(e.message);}
-}
-function choosePlan(planId){
-  if(!session){alert('Please Login first, then pay');openAuth();return;}
-  if(hasPremium){alert('👑 Premium already active until '+new Date(premiumUntil).toLocaleDateString());return;}
-  selectedPlan=allPlans.find(p=>p.id===planId);
-  document.getElementById('payPlanInfo').textContent=selectedPlan.name+' • '+Number(selectedPlan.price_rwf).toLocaleString()+' RWF • '+selectedPlan.duration_days+' days';
-  document.getElementById('payMsg').textContent='';
-  document.getElementById('payModal').style.display='block';
-}
-async function submitPayment(){
-  const msg=document.getElementById('payMsg');
-  const phone=document.getElementById('payPhone').value.trim();
-  if(!selectedPlan){msg.textContent='Choose a plan first';return;}
-  if(phone.replace(/\D/g,'').length<9){msg.textContent='Enter correct phone number';return;}
-  msg.textContent='Sending...';document.getElementById('paySubmit').disabled=true;
-  try{
-    await ensureProfile();
-    await insertRow('payments',{user_id:session.user.id,plan_id:selectedPlan.id,amount:selectedPlan.price_rwf,currency:'RWF',provider:document.getElementById('payMethod').value,phone:phone,transaction_id:document.getElementById('payTx').value.trim()||null,status:'pending'});
-    document.getElementById('payModal').style.display='none';
-    alert('Payment received ✅\nPremium will open after approval. Thank you!');
-  }catch(e){msg.textContent='Error: '+e.message;}
-  document.getElementById('paySubmit').disabled=false;
-}
-async function loadMyProfile(){
-  if(!session||!session.user){updateAuthBtn();return;}
-  try{await ensureProfile();const d=await api('profiles?select=*&id=eq.'+session.user.id);myProfile=d[0]||null;}catch(e){}
-  updateAuthBtn();
-}
-function updateAuthBtn(){
-  const wrap=document.getElementById('profileWrap');if(!wrap)return;
-  if(!session||!session.user){wrap.innerHTML='<button class="btn" onclick="openAuth()">Login</button>';return;}
-  const name=(myProfile&&myProfile.display_name)||session.user.user_metadata?.full_name||session.user.email.split('@')[0];
-  const avatar=(myProfile&&myProfile.avatar_url)?'<img src="'+esc(myProfile.avatar_url)+'">':'<div class="avatarInit">'+esc(name.charAt(0).toUpperCase())+'</div>';
-  wrap.innerHTML='<button class="profileBtn" onclick="toggleProfileMenu(event)">'+avatar+'<span>'+esc(name)+'</span> ▾</button>'+
-    '<div class="profileMenu" id="profileMenu"><div class="email">'+esc(session.user.email)+'</div>'+
-    '<a href="profile.html">👤 My Profile</a><a href="profile.html">⚙️ Settings</a>'+
-    '<a href="library.html">🔖 My Library</a><a href="#plans">👑 Premium</a>'+
-    '<button onclick="logout()">🚪 Logout</button></div>';
-}
-function toggleProfileMenu(e){e.stopPropagation();const m=document.getElementById('profileMenu');if(m)m.classList.toggle('open');}
-document.addEventListener('click',function(){const m=document.getElementById('profileMenu');if(m)m.classList.remove('open');});
-function logout(){localStorage.removeItem('wguard_session');session=null;myProfile=null;hasPremium=false;updateAuthBtn();loadPremium();loadBooks();loadNotificationsCount();alert('Logged out');}
-function openAuth(){if(session)return;document.getElementById('authModal').style.display='block';}
-function toggleAuth(e){
-  e.preventDefault();authMode=authMode==='login'?'signup':'login';
-  document.getElementById('authTitle').textContent=authMode==='login'?'Login':'Sign Up';
-  document.getElementById('authSubmit').textContent=authMode==='login'?'Login':'Create Account';
-  document.getElementById('authName').style.display=authMode==='signup'?'block':'none';
-  document.getElementById('authSwitch').textContent=authMode==='login'?'Sign Up':'Login';
-  document.getElementById('authSwitchText').textContent=authMode==='login'?'No account?':'Already have account?';
-}
-async function submitAuth(){
-  const email=document.getElementById('authEmail').value.trim();
-  const pw=document.getElementById('authPass').value;
-  const name=document.getElementById('authName').value.trim();
-  const msg=document.getElementById('authMsg');msg.textContent='Please wait...';
-  const url=authMode==='signup'?SUPABASE_URL+'/auth/v1/signup':SUPABASE_URL+'/auth/v1/token?grant_type='+'pass'+'word';
-  const body={email:email};body['pass'+'word']=pw;
-  if(authMode==='signup')body.data={full_name:name};
-  try{
-    const res=await fetch(url,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const data=await res.json();
-    if(!res.ok){msg.textContent=data.msg||data.message||data.error_description||'Error, try again';return;}
-    if(data.access_token){
-      session=data;localStorage.setItem('wguard_session',JSON.stringify(data));
-      document.getElementById('authModal').style.display='none';
-      alert('Welcome to W.Guard Books 🎉');
-      await loadMyProfile();loadPremium();loadBooks();loadNotificationsCount();
-    }else{
-      msg.textContent='Account created. Now Login.';authMode='login';
-      document.getElementById('authTitle').textContent='Login';
-      document.getElementById('authSubmit').textContent='Login';
-      document.getElementById('authName').style.display='none';
-    }
-  }catch(e){msg.textContent='Network error: '+e.message;}
-}
-function openWrite(){
-  if(!session){alert('Please Login first to publish');openAuth();return;}
-  document.getElementById('writeModal').style.display='block';
-}
-function updateWriteForm(){
-  const isSeries=document.getElementById('wType').value==='series';
-  document.getElementById('wEpisodeTitle').style.display=isSeries?'block':'none';
-  document.getElementById('wTitle').placeholder=isSeries?'Series title *':'Book title *';
-  document.getElementById('publishBtn').textContent=isSeries?'Publish Series 🚀':'Publish Book 🚀';
-}
-async function insertRow(table,row){
-  const data=await writeApi(table,'POST',row);
-  return data[0];
-}
-async function ensureProfile(){
-  await ensureFreshSession();
-  if(!session||!session.user)return;
-  const displayName=session.user.user_metadata?.full_name||session.user.email.split('@')[0];
-  await fetch(SUPABASE_URL+'/rest/v1/users',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates'},body:JSON.stringify({id:session.user.id,full_name:displayName,username:session.user.email.split('@')[0]+'_'+session.user.id.slice(0,6),email:session.user.email})}).catch(()=>{});
-  await fetch(SUPABASE_URL+'/rest/v1/profiles',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates'},body:JSON.stringify({id:session.user.id,display_name:displayName,role:'reader'})}).catch(()=>{});
-}
-async function publishBook(){
-  const msg=document.getElementById('writeMsg');
-  const type=document.getElementById('wType').value;
-  const title=document.getElementById('wTitle').value.trim();
-  const author=document.getElementById('wAuthor').value.trim();
-  const content=document.getElementById('wContent').value.trim();
-  if(!title||!author||!content){msg.textContent='Fill title, Author name, and Chapter 1';return;}
-  msg.textContent='Publishing...';document.getElementById('publishBtn').disabled=true;
-  try{
-    await ensureProfile();
-    const coverFile=document.getElementById('wCover').files[0];
-    let coverUrl=null;
-    if(coverFile){msg.textContent='Uploading cover...';coverUrl=await uploadCover(coverFile);}
-    const book=await insertRow('books',{title:title,author_name:author,author_id:session.user.id,book_type:type,cover_url:coverUrl,description:document.getElementById('wDesc').value.trim(),language:document.getElementById('wLang').value,is_premium:false,status:'published',total_chapters:1});
-    let episodeId=null;
-    if(type==='series'){
-      const epTitle=document.getElementById('wEpisodeTitle').value.trim()||'Episode 1';
-      const ep=await insertRow('episodes',{book_id:book.id,episode_number:1,title:epTitle,slug:slug(epTitle),content:'',status:'published'});
-      episodeId=ep.id;
-    }
-    await insertRow('chapters',{book_id:book.id,episode_id:episodeId,chapter_number:1,title:document.getElementById('wChapterTitle').value.trim()||'Chapter 1',content:content,status:'published',is_free:true});
-    msg.textContent='Published 🎉';
-    document.getElementById('writeModal').style.display='none';
-    alert(type==='series'?'Your Series is live 🎬':'Your book is live 🎉');
-    setTab(type);loadBooks();document.getElementById('books').scrollIntoView();
-  }catch(e){msg.textContent='Error: '+e.message;}
-  document.getElementById('publishBtn').disabled=false;
-}
-(async function init(){
-  document.getElementById('search').value='';
-  await ensureFreshSession();
-  await loadMyProfile();
-  await loadPremium();
-  loadNotificationsCount();
-  loadBooks().then(()=>{
-    const bookId=new URLSearchParams(location.search).get('book');
-    if(bookId&&allBooks.some(b=>b.id===bookId))openBook(bookId);
-  });
-  loadContest();
-  loadPlans();
+
+const bgMusic=document.getElementById('bgMusic');
+bgMusic.volume=0.35;
+function startMusic(){bgMusic.play().catch(()=>{});document.removeEventListener('pointerdown',startMusic);}
+document.addEventListener('pointerdown',startMusic);
+document.getElementById('heartMark').onclick=e=>{e.stopPropagation();bgMusic.paused?bgMusic.play():bgMusic.pause();};
+
+const c=document.getElementById('snow'),x=c.getContext('2d');let flakes=[];
+function resizeSnow(){c.width=c.offsetWidth;c.height=c.offsetHeight;flakes=Array.from({length:55},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+1,s:Math.random()*1.2+.4}));}
+resizeSnow();addEventListener('resize',resizeSnow);
+setInterval(()=>{x.clearRect(0,0,c.width,c.height);x.fillStyle='white';flakes.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();f.y+=f.s;f.x+=Math.sin(f.y/30)*.4;if(f.y>c.height)f.y=-5;});},33);
+for(let i=0;i<14;i++){let s=document.createElement('div');s.className='sparkle';s.style.left=Math.random()*96+'%';s.style.top=Math.random()*96+'%';s.style.animationDelay=Math.random()*1.5+'s';document.getElementById('app').appendChild(s);}
+
+(function restoreAnswersOnly(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('mamy_state_v2')||'null');if(!saved)return;
+  answers={...answers,...saved.answers};foods=answers.foods||[];
+  ['inshuti','response12','wish2027','memory','hurt','happy'].forEach(id=>{const el=document.getElementById(id);if(el&&answers[id])el.value=answers[id];});
+  if(answers.name){document.getElementById('xmasName').value=answers.name;document.getElementById('nyName').value=answers.name;}
+  refreshFoods();
+  const mem=document.getElementById('memory');document.getElementById('countMemory').textContent=mem.value.length+' / 1000';
+ }catch(e){}
 })();
 </script>
 </body>
